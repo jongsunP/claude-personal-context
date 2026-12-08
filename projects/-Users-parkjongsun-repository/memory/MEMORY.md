@@ -11,6 +11,7 @@
 - [DL-17636 E2E 실행·알림 조사](project_dl17636_e2e_workflow_audit.md) — 별도 세션·web worktree 준비 위임, DEV/STG/PR 트리거와 Slack 정책 읽기 전용 조사.
 # Memory Index
 - [DL-17665/17671 PVS·픽업과 납기](project_dl17665_order_pvs_tat.md) — 웹 PR4987 4파일·Office PR368 1파일 구현/푸시/리뷰 정리 완료. 사용자 최종 메모리·대기 요청, 머지배포는 별도 지시. Lab앱 제외·앱 신규Retry UI 보류·자동추적 없음.
+- [공수는 에이전트 연속 작업 기준](feedback_estimate_agent_workflow.md) — 12/8: 무보조 개발자 몇 달 식 견적 금지, 레퍼런스·시안·API 전제로 일 단위 계획
 - [미완성 초안을 제품에 넣지 않기](feedback_no_temporary_product_features.md) — 11/26: 미확정 방향은 계획으로만, 합의 후 구현. 보류 초안의 실제 UI 연결은 정리.
 - [DL-17643 관리자 앱 랜딩 URL](project_dl17643_admin_app_landing_url.md) — 지정 댓글의 appLandingUrl 표시만 별도 세션·worktree에서 먼저 확인.
 - [일일 메인 보고 형식](feedback_daily_main_request_report.md) — 오늘 접수·후속 요청 기준으로 업무/관리 모두 포함한 구분·요청·결과 표.
