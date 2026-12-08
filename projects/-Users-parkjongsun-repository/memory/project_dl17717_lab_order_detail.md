@@ -40,10 +40,20 @@ type: project
 **위치**: 워크트리 /Users/parkjongsun/Repository/worktrees/dentlink-lab-app-dl-17718, 브랜치 feat/DL-17718 (origin/main@7e58ef9, upstream 없음). 원본 dentlink-lab-app(release/v1.1.0)은 건드리지 않는다. 웹 기준은 /Users/parkjongsun/Repository/dentlink-client-dl-17717/dentlink-client feat/DL-17717@47e467915.
 **정본 문서**: 워크트리 docs/migration/README.md(운영 규칙), _TEMPLATE.md, order-detail.md(Parity 대조표 LOD-001~091, 전 행 Draft, 웹 근거 path:line·API Api.ts 줄·이벤트·브릿지 대체·결정·Q1~Q10·웹 정리 후보). 제품 repo 미커밋(docs/ untracked). 재개 시 order-detail.md부터 읽는다.
 
+**치과앱 #376 정렬(12/8 사용자 확정 — 최종 방향을 이 기준으로 갱신)**
+- 치과앱 #376(release/v2.2.6, 12/7 병합, 2.2.6 CodePush)은 앱에서 못 하는 액션(Edit·Edit Remake·Remake·Delete Draft·크레딧·ISV)을 안내창 없이 버튼 숨김. 예외는 Review Order 팝업 하나(보류 안내 문구가 버튼을 가리킴). 기공소는 같은 예외가 없음(보류 해제는 상태 변경 시트로 지원).
+- 기공소 적용: 수정·리메이크 요청·틀니 다음 단계·임시 주문 삭제 버튼 숨김(LOD-016~019 Drop). 미지원 안내창·새 문구 불필요. 임시 리메이크 생성 안 함.
+- 403: 1018만 접근 불가 화면, 나머지 조회 실패는 토스트 후 뒤로, fetcher 수정 없음(치과는 2152).
+- Amplitude: RootNavigator 주문 상세 제외 유지 + 화면에서 웹 orderdetail_view 1회. 웹과 같은 이름·속성, productType "Web".
+- 타임라인 HTML: 치과앱 parseOrderDetailTimelineDescription 재사용(b·strong 굵게, br 줄바꿈, 나머지 제거).
+- 미리보기 대상: 치과앱 isOrderDetailPreviewableFile과 같게(이미지·동영상·html·pdf·ply·stl, iOS webm·obj·glb는 다운로드). exocad HTML·외부 디자인 링크 WebView는 치과앱도 같은 MediaPreviewModal로 유지.
+- 집계 갱신: Parity 52행 중 42 네이티브(In 39·Adapt 3), Drop 9, Defer 1. 지금보다 줄어드는 것: 수정·리메이크·틀니 버튼 안 보임, 임시 주문 삭제 불가, 임시 리메이크 미생성, obj·glb·iOS webm 다운로드만.
+- 치과앱 관찰(범위 밖, 사용자에게 알림): 치과 네이티브 주문 상세는 RootNavigator에서 제외된 채 orderdetail_view를 보내지 않아 조회 이벤트가 빠진 것으로 보임.
+
 **최종 방향(12/8 사용자 확인 — 앞으로 이 기준으로 진행)**
 - 주문 상세 본문·모든 액션·간단한 팝업(미지원 안내 포함)은 앱 자체 구현. 보기만 하는 뷰어는 기존 방식(WebView 포함) 그대로. 주문 데이터를 바꾸는 덴트링크 웹 컴포넌트를 부분 WebView로 넣지 않는다(로그인 전달·브릿지·갱신·웹 앱 모드 코드 유지로 더 불안정).
 - 앱 미리보기는 이미 대부분 네이티브: 이미지·PDF·동영상·STL·PLY. WebView로 남는 곳은 exocad 3D HTML 파일, AUTO 디자인 승인 외부 링크(앱 안에서 열기) 두 가지뿐. obj·glb는 앱 뷰어 미지원이라 다운로드만.
-- As-is/To-be: Parity 52행 중 47 네이티브(In 41·Adapt 6), Drop 4(사이드바·밀링·출력·링크톡 템플릿 상태 변경 — 모두 지금도 앱에서 안 되던 것), Defer 1(피드백, 웹도 API 대기). 줄어드는 것은 obj·glb 미리보기와 리메이크 임시본 생성(의도) 두 가지뿐. 달라지는 것은 디자인·속도·덴트링크 웹 비의존.
+- (치과앱 정렬 전 집계) As-is/To-be: Parity 52행 중 47 네이티브(In 41·Adapt 6), Drop 4(사이드바·밀링·출력·링크톡 템플릿 상태 변경 — 모두 지금도 앱에서 안 되던 것), Defer 1(피드백, 웹도 API 대기). 줄어드는 것은 obj·glb 미리보기와 리메이크 임시본 생성(의도) 두 가지뿐. 달라지는 것은 디자인·속도·덴트링크 웹 비의존.
 - 운영 주의: 이후 웹 주문 상세 변경 시 앱도 따로 맞춤(Parity 문서·노출 조건 Jest). 웹 DL-17717이 앱보다 먼저 나가면 기존 앱 WebView에 새 웹이 좁게 보임. 웹 앱 전용 코드는 앱 상용 확산 뒤 정리.
 - 안정 개발: 위험도 순(상태 변경 시트 먼저 → 출고일·추가금·의사/담당자·취소/삭제·배송 → 표시 섹션), 치과앱 #376·기존 앱 컴포넌트 재사용, 웹 노출 조건 1:1 이식+Jest, 새 네이티브 모듈 없이 CodePush.
 - 앱 전체 WebView 제거는 최종 목표지만 이번 작업 범위 밖. 앱 전체로는 헬프센터·결제수단(대체 가능), Eximbay 등록창(논외)·로컬 정책 HTML·위 뷰어(남음).

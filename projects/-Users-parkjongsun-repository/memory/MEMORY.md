@@ -1,4 +1,4 @@
-- [기공소 전용 주문 상세 DL-17717·DL-17718](project_dl17717_lab_order_detail.md) — 웹 피드백 API 대기. 앱 DL-17718 최종 방향 확정(12/8): 본문·액션·팝업 네이티브, 보기 전용 뷰어만 기존 WebView 유지, 52행 중 47 네이티브. Parity 문서 완료, 구현 지시 대기. 재개 요약은 파일 맨 위.
+- [기공소 전용 주문 상세 DL-17717·DL-17718](project_dl17717_lab_order_detail.md) — 웹 피드백 API 대기. 앱 DL-17718 최종 방향 확정(12/8): 본문·액션·팝업 네이티브, 미지원 액션은 치과앱 #376처럼 버튼 숨김, 보기 전용 뷰어만 WebView, 52행 중 42 네이티브. Parity 문서 완료, 구현 지시 대기. 재개 요약은 파일 맨 위.
 - [DL-17594 기공소 가입 주소 검색](project_dl17594_lab_signup_postcode.md) — 웹 Draft PR #5004, CodeRabbit 전체 리뷰 완료·수정 요청 0건.
 - [DL-17674 치과 피드백 알림 설정](project_dl17674_feedback_notification.md) — 사용자 단위 표시·저장 모의 확인, BE 응답과 기존 설정 이관 QA 대기.
 - DL-17727 치과 웹 신규 픽업 PR #5009와 문구 후속 #5013이 웹 1.96.0에 병합됨(후속 70d5defa8). 사용자 배포 완료 보고, Jira READY FOR QA 확인. 비용 대상 없음·혼합 로컬 모의 검증 완료, 배포 환경 QA 대기. 개인 컨텍스트 projects/dentlink-pickup-confirmation-dl-17727.md 참조.
