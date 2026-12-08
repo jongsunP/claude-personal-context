@@ -1,8 +1,39 @@
 ---
 name: 기공소 전용 주문 상세
-description: DL-17717 기공소 웹 개편과 DL-17718 기공소앱 플래닝·Parity 문서(12/8, 구현 지시 대기)
+description: DL-17717 기공소 웹 개편과 DL-17718 기공소앱 주문 상세 네이티브 전환 플래닝(12/8 범위·결정·Parity 문서 완료, 구현 지시 대기) — 재개 요약 맨 위
 type: project
 ---
+
+## DL-17718 재개 요약 (2026-12-08 기준, 구현 전)
+
+**위치**: 워크트리 /Users/parkjongsun/Repository/worktrees/dentlink-lab-app-dl-17718, 브랜치 feat/DL-17718 (origin/main@7e58ef9, upstream 없음). 원본 dentlink-lab-app(release/v1.1.0)은 건드리지 않는다. 웹 기준은 /Users/parkjongsun/Repository/dentlink-client-dl-17717/dentlink-client feat/DL-17717@47e467915.
+**정본 문서**: 워크트리 docs/migration/README.md(운영 규칙), _TEMPLATE.md, order-detail.md(Parity 대조표 LOD-001~091, 전 행 Draft, 웹 근거 path:line·API Api.ts 줄·이벤트·브릿지 대체·결정·Q1~Q10·웹 정리 후보). 제품 repo 미커밋(docs/ untracked). 재개 시 order-detail.md부터 읽는다.
+
+**범위(사용자 확정)**
+- 목표: WebView로 보이던 기공소 주문 상세 페이지(웹 주문 상세 한 장)를 앱 자체 화면으로 교체. 혼합·fallback 없음. 이후 주문 상세에서 WebView 안 씀.
+- 표시뿐 아니라 그 페이지 안의 실제 액션 전부(상태 변경 7종, 취소, 임시 삭제, 의사·담당자, 출고일, 파일, 추가금, 메모, 타임라인, 추가 정보, 승인·CAD, 배송 조회) 개발. 권한·노출 조건 전부 이식.
+- 원래 모바일 미지원(주문 수정·리메이크 작성 안내, 틀니·ISV 팝업)은 그대로 유지. 주문하기·주문 수정은 범위 아님(기공소앱엔 네이티브 OrderScreen 없음, 치과앱만 있음). 보류 Review Order는 DL-17535(웹 #5012·치과앱 #375) 별도.
+- 제외: 출력물(스티커·주문서·QR·PDF), 밀링 의뢰. 보류: 기공소 피드백(API 없음, BE Leo).
+- Amplitude는 가능한 것만 앱으로, 애매하면 제외 후 백로그. 웹의 앱 WebView 전용 코드도 정리(앱 상용 CodePush 확산 뒤 다음 웹 릴리즈 별도 PR).
+- 테스트는 사용자가 직접(주문하기부터 전체). 에이전트는 개발 집중, 개발 완료 시 확인 체크리스트 제공.
+- 디자인은 사용자가 알려줌(Figma Fq4EuqKyvylml1zHEancrn 109:13089, 기본 화면 1장, DL-17788 Mimi). 미확정 화면은 먼저 구현하지 않음.
+- 공수: 에이전트 연속 작업·시안 확정·기존 API 전제로 목표 1주, 개발 약 4~5일 + 웹 정리 0.5~1일.
+
+**열린 질문 결론(사용자 승인)**
+- Q2 403: 기공소앱 fetcher.ts:169-187은 403(1018·2005·2004 외) 시 로그아웃. fetcher 수정 없이 노출 조건 가드 후에만 하위 API 호출. DEV에서 로그아웃 API 나오면 예외 코드 추가는 별도 승인.
+- Q3 리메이크 요청: 안내만, 임시 리메이크 생성 안 함(웹은 useRemakeSelectCreate.tsx:108-124에서 생성). remake_click 백로그.
+- Q5 일괄 다운로드: 앱 기존 downloadFiles()(DentlinkWebView.tsx:695와 같은 함수).
+- Q6 링크톡 템플릿: 앱 링크톡은 이미 네이티브(MessageTemplate.tsx:250, 294), 화면 이름 OrderDetailScreen 유지로 자동 연결. 상태 변경 창 바로 열기 안 넣음(LOD-037 Drop).
+- Q7 날짜: 기공소앱 기존 user.countryCode 방식.
+- Q9 웹 정리: 앱 상용 확산 후 다음 웹 릴리즈.
+- Q10: 웹 #5012는 clinic/ 4파일뿐 → 겹침 없음. 기공소 보류 해제 = revisions(PENDING_ORDER→IN_PROGRESS).
+- 남은 질문: Q1 시안 없는 화면·Q8 치식도 생략 이유(Mimi), Q4 Amplitude productType(데이터팀, 기본안은 치과앱 값).
+
+**구현 메모**: 웹 상태 전환 mutation은 lab/src/lib/OrderDetailForm/useOrderDetailForm.ts, 노출 조건은 shared/ui/.../useOrderDetailTitleButtons.ts. 앱 서비스는 주문 조회·파일·승인 조회·링크톡·유저뿐이라 나머지 서비스/쿼리 신규(Api.ts는 생성 그대로). RootNavigator.tsx:187-200의 주문 상세 조회 이벤트 제외 복원. 기존 테스트 2개(OrderDetailScreen.test.tsx, deepLink.test.ts) 갱신. 네이티브 모듈 없음 예상 → CodePush. 치과앱 #376(src/features/orderDetail 32파일)과 docs/migration을 참고.
+
+**다음 단계**: 사용자 구현 지시 대기 → Draft 행 승인 → 시안 확인 → 서비스·쿼리·노출 조건 계층부터. 상세 경위는 codex-personal-context projects/dentlink-lab-order-detail-dl-17717.md.
+
+## 이전 기록
 
 2026-12-08 DL-17718 Parity 문서 작성: 기공소앱 워크트리 docs/migration/{README,_TEMPLATE,order-detail}.md(치과앱 형식, LOD-001~091 전 행 Draft, 웹 근거 path:line, Q1~Q10, 웹 정리 후보). 상태 전환 mutation은 웹 lab/src/lib/OrderDetailForm/useOrderDetailForm.ts, 기공소 보류 해제는 revisions. 제품 repo 미커밋(docs/ untracked). 행 승인과 구현 지시 대기. 열린 질문 결론(사용자 승인): 403은 fetcher 수정 없이 가드, 리메이크 요청은 안내만(임시 리메이크 생성 안 함), 일괄 다운로드는 기존 downloadFiles(), 링크톡 템플릿은 추가 매핑 없음, 날짜는 user.countryCode, 웹 정리는 앱 상용 확산 뒤, DL-17535와 겹침 없음. 남은 질문 Q1·Q8(Mimi)·Q4(데이터팀).
 

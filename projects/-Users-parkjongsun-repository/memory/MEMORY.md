@@ -1,11 +1,11 @@
-- [기공소 전용 주문 상세 DL-17717·DL-17718](project_dl17717_lab_order_detail.md) — 웹 7a5f3b252 푸시. 출고 운송장 발급 직후 조회·패널 검증 완료. 웹 피드백 API 대기. 앱 DL-17718은 12/8 범위 확정·Parity 문서(docs/migration, 전 행 Draft) 작성, 행 승인·구현 지시 대기.
+- [기공소 전용 주문 상세 DL-17717·DL-17718](project_dl17717_lab_order_detail.md) — 웹 피드백 API 대기. 앱 DL-17718은 12/8 범위·결정·Parity 문서(워크트리 docs/migration) 완료, Q1·Q4·Q8 대기·구현 지시 대기. 재개 요약은 파일 맨 위.
 - [DL-17594 기공소 가입 주소 검색](project_dl17594_lab_signup_postcode.md) — 웹 Draft PR #5004, CodeRabbit 전체 리뷰 완료·수정 요청 0건.
 - [DL-17674 치과 피드백 알림 설정](project_dl17674_feedback_notification.md) — 사용자 단위 표시·저장 모의 확인, BE 응답과 기존 설정 이관 QA 대기.
 - DL-17727 치과 웹 신규 픽업 PR #5009와 문구 후속 #5013이 웹 1.96.0에 병합됨(후속 70d5defa8). 사용자 배포 완료 보고, Jira READY FOR QA 확인. 비용 대상 없음·혼합 로컬 모의 검증 완료, 배포 환경 QA 대기. 개인 컨텍스트 projects/dentlink-pickup-confirmation-dl-17727.md 참조.
 - [DL-17713 관리자 Urgent](dentlink-admin-urgent-dl-17713.md) — 기공소 예상출고일 상한·목록과 건수의 서버 조건, 전용 작업 경로.
 - [DL-17588 관리자 기공소 리메이크 통계](project_dl17588_admin_remake_statistics.md) — 회차별 이력 구현·웹 및 CSV 확인·커밋 푸시 완료. PR 생성 대기.
 - [DL-17683 치과 웹 병원 전환](project_dl17683_office_switch.md) — 동일 브라우저 두 창의 병원 선택 공유를 사용자 사례로 정리, 추가 조사 종료.
-- [LBX 원본·스테이징 PR4966](project_lbx_stage_20261126.md) — 11/26 원본 master 최신화·PR4966 병합, 사용자 배포 완료·운영 홀드·원본 보존·요청 전 대기.
+- [LBX 최종 배포·마감](project_lbx_stage_20261126.md) — 1.96.1 세 환경 배포 완료. 전용 로컬 브랜치·워크트리 정리. 후속은 메인에서 새로 시작.
 - [앱 검증은 위험에 따라 선택](feedback_app_runtime_risk_based.md) — 11/16 최신: 최초 기능·명시요청·구체 위험 때만 기기검증. 저위험 후속은 tests/static·기존 근거 재사용, 매번 전체검수 금지.
 
 - [DL-17636 E2E 실행·알림 조사](project_dl17636_e2e_workflow_audit.md) — 별도 세션·web worktree 준비 위임, DEV/STG/PR 트리거와 Slack 정책 읽기 전용 조사.
