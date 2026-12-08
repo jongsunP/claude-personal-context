@@ -40,6 +40,15 @@ type: project
 **위치**: 워크트리 /Users/parkjongsun/Repository/worktrees/dentlink-lab-app-dl-17718, 브랜치 feat/DL-17718 (origin/main@7e58ef9, upstream 없음). 원본 dentlink-lab-app(release/v1.1.0)은 건드리지 않는다. 웹 기준은 /Users/parkjongsun/Repository/dentlink-client-dl-17717/dentlink-client feat/DL-17717@47e467915.
 **정본 문서**: 워크트리 docs/migration/README.md(운영 규칙), _TEMPLATE.md, order-detail.md(Parity 대조표 LOD-001~091, 전 행 Draft, 웹 근거 path:line·API Api.ts 줄·이벤트·브릿지 대체·결정·Q1~Q10·웹 정리 후보). 제품 repo 미커밋(docs/ untracked). 재개 시 order-detail.md부터 읽는다.
 
+**최종 방향(12/8 사용자 확인 — 앞으로 이 기준으로 진행)**
+- 주문 상세 본문·모든 액션·간단한 팝업(미지원 안내 포함)은 앱 자체 구현. 보기만 하는 뷰어는 기존 방식(WebView 포함) 그대로. 주문 데이터를 바꾸는 덴트링크 웹 컴포넌트를 부분 WebView로 넣지 않는다(로그인 전달·브릿지·갱신·웹 앱 모드 코드 유지로 더 불안정).
+- 앱 미리보기는 이미 대부분 네이티브: 이미지·PDF·동영상·STL·PLY. WebView로 남는 곳은 exocad 3D HTML 파일, AUTO 디자인 승인 외부 링크(앱 안에서 열기) 두 가지뿐. obj·glb는 앱 뷰어 미지원이라 다운로드만.
+- As-is/To-be: Parity 52행 중 47 네이티브(In 41·Adapt 6), Drop 4(사이드바·밀링·출력·링크톡 템플릿 상태 변경 — 모두 지금도 앱에서 안 되던 것), Defer 1(피드백, 웹도 API 대기). 줄어드는 것은 obj·glb 미리보기와 리메이크 임시본 생성(의도) 두 가지뿐. 달라지는 것은 디자인·속도·덴트링크 웹 비의존.
+- 운영 주의: 이후 웹 주문 상세 변경 시 앱도 따로 맞춤(Parity 문서·노출 조건 Jest). 웹 DL-17717이 앱보다 먼저 나가면 기존 앱 WebView에 새 웹이 좁게 보임. 웹 앱 전용 코드는 앱 상용 확산 뒤 정리.
+- 안정 개발: 위험도 순(상태 변경 시트 먼저 → 출고일·추가금·의사/담당자·취소/삭제·배송 → 표시 섹션), 치과앱 #376·기존 앱 컴포넌트 재사용, 웹 노출 조건 1:1 이식+Jest, 새 네이티브 모듈 없이 CodePush.
+- 앱 전체 WebView 제거는 최종 목표지만 이번 작업 범위 밖. 앱 전체로는 헬프센터·결제수단(대체 가능), Eximbay 등록창(논외)·로컬 정책 HTML·위 뷰어(남음).
+- 정본: 워크트리 docs/migration/order-detail.md 15절(As-is/To-be)과 9절(결정).
+
 **범위(사용자 확정)**
 - WebView 사용 기준(12/8 사용자): 주문 상세에서 대체 가능한 곳은 모두 앱 구현, 정말 대체할 수 없는 곳만 WebView 유지. 해당: exocad 3D 디자인 HTML 파일 보기(DesignConfirmFileListItem file:// WebView), AUTO 디자인 승인 외부 링크(approval.url, MediaPreviewModal) — 기존 컴포넌트 재사용, 외부 링크도 앱 안 WebView 유지. 덴트링크 웹 WebView는 주문 상세에 0. 이미지·PDF·동영상은 이미 네이티브. (Eximbay 등 주문 상세 밖은 논외)\n- 핵심 원칙(12/8): WebView가 하던 역할만 그대로 앱으로 옮긴다. 되던 것은 되게, 안 되던 것(모바일 미지원 안내)은 안 되게. 단 안내창 포함 모든 팝업·모달은 웹 화면을 열지 않고 앱 자체 구현(디자인시스템 Modal, 웹 문구를 앱 i18n ko/en·textRegistry에 추가 — 앱엔 미지원 문구 없음). 수정 버튼은 노출 조건 그대로 + 앱 미지원 Modal.
 - 목표: WebView로 보이던 기공소 주문 상세 페이지(웹 주문 상세 한 장)를 앱 자체 화면으로 교체. 혼합·fallback 없음. 이후 주문 상세에서 WebView 안 씀.
@@ -63,7 +72,7 @@ type: project
 
 **구현 메모**: 주문 상세에서 남는 WebView 연관: 결제 정책 이동은 기공소에서 실행 안 되던 코드(웹 예상 비용 패널이 serviceType !== LAB일 때만)라 대체 없음, MediaPreviewModal은 AUTO 디자인 승인 미리보기(LOD-022)에 그대로 사용(렌더러라 유지). 앱 전체 WebView 제외가 최종 목표지만 이번 작업은 주문 상세만 — 남는 것은 헬프센터·결제수단(바꿀 수 있음), Eximbay 등록창·로컬 정책 HTML·파일 미리보기(남음). 웹 상태 전환 mutation은 lab/src/lib/OrderDetailForm/useOrderDetailForm.ts, 노출 조건은 shared/ui/.../useOrderDetailTitleButtons.ts. 앱 서비스는 주문 조회·파일·승인 조회·링크톡·유저뿐이라 나머지 서비스/쿼리 신규(Api.ts는 생성 그대로). RootNavigator.tsx:187-200의 주문 상세 조회 이벤트 제외 복원. 기존 테스트 2개(OrderDetailScreen.test.tsx, deepLink.test.ts) 갱신. 네이티브 모듈 없음 예상 → CodePush. 치과앱 #376(src/features/orderDetail 32파일)과 docs/migration을 참고.
 
-**다음 단계**: 사용자 구현 지시 대기 → Draft 행 승인 → 시안 확인 → 서비스·쿼리·노출 조건 계층부터. 상세 경위는 codex-personal-context projects/dentlink-lab-order-detail-dl-17717.md.
+**다음 단계**: 사용자 구현 지시 대기 → Draft 행 승인 → 시안 확인 → 서비스·쿼리·노출 조건 계층부터(위험도 순). Mimi(Q1·Q8)·데이터팀(Q4) 답은 사용자 전달 대기. 상세 경위는 codex-personal-context projects/dentlink-lab-order-detail-dl-17717.md.
 
 ## 이전 기록
 
