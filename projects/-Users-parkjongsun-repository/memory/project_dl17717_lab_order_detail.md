@@ -1,8 +1,10 @@
 ---
 name: 기공소 전용 주문 상세
-description: DL-17717 기공소 웹 개편과 DL-17718 기공소앱 플래닝(12/8, 구현 지시 대기)
+description: DL-17717 기공소 웹 개편과 DL-17718 기공소앱 플래닝·Parity 문서(12/8, 구현 지시 대기)
 type: project
 ---
+
+2026-12-08 DL-17718 Parity 문서 작성: 기공소앱 워크트리 docs/migration/{README,_TEMPLATE,order-detail}.md(치과앱 형식, LOD-001~091 전 행 Draft, 웹 근거 path:line, Q1~Q10, 웹 정리 후보). 상태 전환 mutation은 웹 lab/src/lib/OrderDetailForm/useOrderDetailForm.ts, 기공소 보류 해제는 revisions. 제품 repo 미커밋(docs/ untracked). 행 승인과 구현 지시 대기.
 
 2026-12-08 DL-17718 기공소앱 플래닝(구현 전). 워크트리 /Users/parkjongsun/Repository/worktrees/dentlink-lab-app-dl-17718, feat/DL-17718(origin/main@7e58ef9), 제품 변경 없음. 앱 시안은 새 Figma 파일 Fq4EuqKyvylml1zHEancrn 109:13089(기본 화면 1장, DL-17788 Mimi 진행 중). 현재 앱 주문 상세는 웹 WebView + 링크톡 FAB만 네이티브. Api.ts엔 기공소 피드백 외 API 생성돼 있고 서비스는 대부분 신규. 예비 난이도 상·약 5~7주, 12/21 마감에 앱 전체는 어려움. 같은 날 사용자 결정: 주문 상세와 필요한 화면을 모두 앱 자체 구현, 이후 주문 상세 흐름 WebView 완전 제거(혼합 방식 안 씀), 기본 화면 정보 표시에 더해 웹의 실제 액션 전부 개발. 12/8 추가 결정: 디자인은 사용자가 알려줌(지금은 사전 파악), Amplitude는 앱 이전·애매하면 백로그, 테스트는 사용자가 직접(체크리스트만 제공), 권한 전부 이식, 웹의 앱 WebView 전용 코드도 정리. 사전 파악: 치과앱 DL-17175 #376(12/7) 네이티브 전환과 docs/migration Parity 문서가 선례, 기공소앱 fetcher는 403(1018·2005·2004 외)에서 로그아웃시키므로 하위 API 가드 필요. 구현 원칙(사용자 확정): 기공소앱이 원래 모바일에서 지원하지 않던 동작(수정·리메이크 작성 미지원 안내, 틀니·ISV 팝업 등)은 그대로 유지하고, 오직 WebView가 있던 곳(OrderDetailScreen)만 앱 자체로 대체. 범위 최종(사용자): 주문 상세만(WebView 주문 상세 페이지 대체). 기공소앱엔 네이티브 주문하기·수정 화면이 없어 제외 확정, 보류 수정은 치과 쪽 별도 작업 DL-17535(웹 #5012·치과앱 #375). 지금 WebView가 보여주던 주문 상세를 새 시안대로 앱 자체 구현. 주문 수정은 범위 아님(웹도 모바일에선 미지원 안내), 리메이크 작성도 동일, 스티커·주문서·PDF 등 출력물 제외, 기공소 피드백 API 없음으로 제외. 약 4~5일 계획. 이전 메모: 공수는 사용자 정정으로 에이전트 연속 작업·시안 확정·기존 API 기준 목표 1주(7일 계획: 표시·서비스 → 액션 → 하단 도구 → 주문 수정·리메이크·다음 단계 → 출력·링크 연결 → 양 OS 검증). 위험: 주문 수정 위저드 규모, 출력 네이티브 라이브러리(심사), 기공소 피드백 API 없음. 남은 결정: 단계 출시 시 미구현 진입 숨김, WebView 제외 범위(주문 상세 흐름 vs 앱 전체), 출력 방식. 상세는 codex-personal-context projects/dentlink-lab-order-detail-dl-17717.md 맨 위.
 
