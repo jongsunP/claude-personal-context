@@ -5,6 +5,8 @@ metadata:
   type: project
 ---
 
+치과앱·기공소앱은 푸시를 누를 때 서버 수신자와 로그인 계정을 대조하지 않는다. 같은 그룹의 다른 계정에 온 푸시가 현재 계정으로 열릴 수 있다는 코드 검토였으며 서버 중복 등록·실제 오수신은 미확인이다. 대응 후보는 BE가 푸시에 수신자 ID를 포함하고 양앱이 읽음 처리·이동 전에 비교하는 것이다. 2026-12-04 사용자 결정은 기록 후 보류다. 정본은 `projects/dentlink-unified-notification-center.md`다.
+
 2026-11-10 마감 기준(정본: `codex-personal-context/projects/dentlink-unified-notification-center.md` 상단).
 
 1. **iOS 푸시 탭 후 배너 재표시:** 원인은 iOS 알림 탭을 Notifee가 먼저 받는데(링크 순서상 최상위 delegate) 1차 수정이 Firebase 탭 경로만 처리한 것. 2차 JS 수정(Notifee PRESS·getInitialNotification에서 `remote.messageId` 기록)을 치과앱 `feature/DL-17059@d4de608`, 기공소앱 `feature/DL-17060@e9108b8`에 push, Development CodePush 치과앱 2.2.4 v142·기공소앱 1.0.5 v40. Draft PR #346/#42 본문·상태 불변. **2026-11-10 사용자가 iOS 실기기(CodePush v142/v40)에서 해결 확인 — 완료.** Android·debug 추가 확인 불필요.

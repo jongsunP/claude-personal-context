@@ -1,4 +1,58 @@
-## 2026-11-23 저녁 — 이번 릴리즈 상용 배포 전환·로컬 정리 (현재 상태)
+---
+name: 통합알림센터 11/16 현황 확인
+description: 웹·양앱 정식 PR 전환 및 최신 기준 통합 완료, 미배포·리뷰 승인 대기
+type: project
+---
+
+## 2026-12-03 · DL-17535 별도 후속 조사
+
+11/19 치과앱 보류 주문 상세에서 상단 Edit는 앱 주문 수정으로 열리고 본문의 Review Order는 웹 수정 경로로 가는 기존 차이를 기록한 뒤 보류했다. 11/26 상위 카드 댓글에 v1.96·12/7 연결 계획이 있었으나, 12/3 사용자 기준은 이번 배포 제외·다음 릴리즈 목표다. 이번에는 이력과 웹 master·치과앱 main 코드만 확인했다. 후속 검토는 일반·리메이크 주문 분기와 기존 권한·모바일 제한을 보존하면서 앱의 OrderScreen 진입을 재사용하는 범위다. Jira 하위 카드는 해야 할 일이며 구현 및 기기 재현 전이다. [담당 카드](https://innovaid.atlassian.net/browse/DL-17535) · [이전 일정 논의](https://innovaid.atlassian.net/browse/DL-17527?focusedCommentId=45356)
+
+추가 코드 대조(웹 master 023057ab6, 치과앱 main 1a5e6b46): 두 클라이언트는 동일 주문 ID의 조회·단계별 수정 API를 사용한다. 일반 보류 주문의 웹 Review Order는 옵션 단계로 가지만 치과앱 OrderScreen의 편집 허용 목록에는 PENDING_ORDER가 없어, 단순 연결 시 임시 주문 목록이나 환자 선택으로 빠질 수 있다. 앱은 허용된 비초안 주문도 기본적으로 추가정보 단계에서 연다. 최종 저장 시 orderClient는 웹 WEB·앱 APP을 보내며 서버가 최초 생성 경로를 유지하는지는 FE 코드로 확인되지 않는다. 후속 범위는 웹 진입과 치과앱 보류 주문 편집·저장이다. 웹/앱 각각에서 생성한 주문을 반대쪽에서 수정 후 재조회해 옵션·첨부·보류 상태를 확인한다. 실주문 수정·기기 재현은 미실시.
+
+12/3 메인은 “진행”을 구현 승인으로 해석해 작업 폴더의 전담 세션 `01a23a50-f4eb-7850-a2eb-8e9bbf7ba980`에 인계했다. 웹 origin/master(인계 시 63be5b99e)와 치과앱 origin/main(1a5e6b46)에서 각각 전용 워크트리를 준비하도록 했다. 교차 수정 QA와 orderClient·보류 재제출 후 상태 확인을 포함한다. 사용자의 최초 의도는 세션·워크트리 준비 후 조사 보고였다. 구현 착수 사실을 확인한 뒤 사용자가 이번 건은 담당 세션에서 계속 진행하도록 승인했다. 이번 릴리즈 배포 제외, 다음 릴리즈 목표. 실제 작업·검증 결과는 담당 세션에서 기록한다.
+
+## 현재 상태 — 2026-11-23 상용 반영·세션 보관 완료
+
+- 사용자 확인으로 이번 릴리즈 작업을 마감했다. 웹 **v1.94.0**→master PR #4942(`96bdacda6`), Office **v2.2.5**→main #361(`8d620786`), Lab **v1.0.6**→main #54(`12cd290`) 병합 확인 이력은 아래에 보존한다.
+- 앱 Production은 Office iOS/Android **v89**, Lab iOS/Android **v22** 게시·활성·100% 완료다. 사용자 iOS 적용 확인과 에이전트 검증 범위는 아래 상세와 구분한다. 치과 기존 설치에서 OTA가 바로 적용되지 않았던 원인은 미확정이며, 재설치 해결을 모든 사용자에게 필요한 조치로 일반화하지 않는다.
+- DL-17533 결제 내역과 관련 QA까지 구현·병합·배포된 범위다. DL-17535·DL-17469 등의 기존 의도적 보류는 별도 요청 시에만 재개한다. Jira 개별 workflow 상태를 이번 정리로 임의 변경하지 않았다.
+- 메인 점검에서 이 `통합알림센터세션`과 마케팅 동의 세션의 **보관 상태**를 실제 보관 목록으로 확인했다. 기록은 개인 컨텍스트에 유지하며 새 요청 시 메인 또는 새 작업 세션에서 읽는다. FE 메인은 보관하지 않는다.
+- 로컬은 웹 master/양앱 main의 기본 checkout 각1개만, 원격 기본 브랜치와 일치·모두 clean이다. 미사용 번역 시트 인증 파일은 용도 확인 후 메인에서 삭제했다. 상세 로컬 정리·보존 경계는 Git 정본 `projects/dentlink-fe.md` 최상단을 따른다.
+- 추가 구현·QA·배포·자동 폴링 없이 마감. 다음 작업은 웹 최신 origin/master, 앱 최신 origin/main에서 시작하며 삭제된 작업 경로를 그대로 재사용하지 않는다.
+
+> 아래 날짜별 내용은 진행 이력이다. '미머지/미배포/현재 상태/QA 대기/아직 보관하지 않음'은 해당 단계의 관찰이며, 위 최종 상태를 되돌리는 지시가 아니다. 정책·API·제외 범위·검증 증거와 미확정 원인은 보존한다.
+
+## 2026-11-23 최종 마감 — release 병합 확인·로컬 릴리즈 브랜치 삭제·세션 보관
+
+- 사용자 요청: 완료된 릴리즈의 로컬 브랜치/worktree까지 정리한 뒤 이 알림센터 세션 보관. 원격 브랜치와 기본 저장소는 유지.
+- 실제 GitHub 확인: 웹 #4942 release/v1.94.0→master `96bdacda626443fcdede93e0b6c82dcd8c8fe1cd`, Office #361 release/v2.2.5→main `8d620786c984dab473b81bdb4a0701153a4616c4`, Lab #54 release/v1.0.6→main `12cd290e4344065ac030f6a64696df4426a8b59c` 모두 MERGED. 사용자 머지이며 에이전트 머지 실행 없음.
+- 각 로컬 release tree와 origin/master·main tree 동일(차이0) 확인 후 기본 checkout을 master/main으로 switch·fast-forward하고 로컬 release/v1.94.0·release/v2.2.5·release/v1.0.6 삭제. 현재 세 저장소 각 기본 checkout1개, 로컬 브랜치 웹 master·양앱 main만. 추가 작업 worktree 없음. 웹 기존 미추적 lab/scripts/i18n/ 개인 인증 파일 내용 미열람·미삭제 보존. 양앱 clean.
+- 원격 branch·tag·PR 삭제 안 함. 추가 코드·배포·테스트 없음. 상용 CodePush Office v89/Lab v22 활성 완료 및 사용자 iOS 적용 확인은 위 기록 유지; 치과 기존 설치 미적용 원인 미확정.
+- 개인 정본·FE 요약·Claude 메모리·로컬 Codex 메모리 갱신/정본 push 후 현재 알림센터 기능 세션을 보관하는 순서. FE 메인이나 무관한 세션은 보관하지 않음.
+- 이후 재개 시 정리 전 worktree 경로는 사용하지 말고 기본 checkout 및 최신 원격 상태 확인. 보류 항목/새 QA는 새 사용자 지시 있을 때만. 자동 polling·배포·추가 정리 없음.
+
+## 2026-11-23 마감 — 상용 적용 사용자 확인·정리 완료
+
+- Production 게시·활성화 완료 유지: Office iOS/Android v89(target 2.2.5), Lab iOS/Android v22(target 1.0.6). 이번 배포 실행은 완료했으며 추가 배포 필요 없음.
+- 사용자 실기기 확인: 기공소 iOS는 적용됨. 치과 iOS는 기존 설치에서 앱 버전이 `2.2.5`까지만 보였고, 앱 완전 삭제 후 재설치하니 적용됨. 사용자가 확인한 사실이며 에이전트 단말 재현/전체 QA 완료로 확대하지 않음.
+- 조사한 범위: Office Production v89 enabled·100%·target2.2.5 및 저장소 production plist 배포키 일치. 실제 SDK update_check 경로 조회에서 Office v89/Lab v22 둘 다 HTTP200·is_available=true·mandatory=true·update_app_version=false 확인. 앱은 시작 시 확인하고 필수 업데이트는 다운로드 후 IMMEDIATE 적용. 단순 활성화 대기로 단정할 근거 없음.
+- 기존 치과 설치에서 미적용 원인은 **미확정**. 단말 조회/다운로드/설치 실패·롤백 등을 특정하지 않음. 재설치가 해결됐다고 코드 수정 필요성이나 일반 사용자 재설치 필요를 단정하지 않음. 재발 시 단말 환경·설치 경로·적용 로그를 확보해 별도 조사. 이번 추가 코드 변경 없음.
+- 사용자가 release→main PR 치과 #361·Lab #54를 직접 머지하기로 함. 에이전트는 머지하지 않고 이후 머지 결과 자동 조회/폴링하지 않음. 이전 기록의 Open은 생성/마지막 확인 시점 상태이며 현재 머지 완료로 추정하지 않음.
+- 로컬 최종 재확인: 웹86d294600(release/v1.94.0)·Office b0f72945(release/v2.2.5)·Lab6e00a8d(release/v1.0.6), 각 checkout1개·main/master+release만. 양앱 clean. 웹의 기존 미추적 lab/scripts/i18n/ 인증 파일 보존·내용 미열람. 추가 삭제할 브랜치/worktree 없음. 새 서버/기기 실행하지 않음.
+- 정리: 개인 정본·FE 요약·Claude 메모리와 로컬 Codex 메모리 갱신. 팀 PR 설명은 이미 공개 상태 반영; 추가 Jira/Notion 변경을 임의로 만들지 않음. 다음 사용자 QA/새 요청까지 대기.
+
+## 2026-11-23 — 양앱 Production CodePush 활성화 완료·release→main PR
+
+- 사용자 승인: 앱만 상용 CodePush 및 필요한 PR·문서/메모리/로컬 정리 점검. 최초 비활성 유지 지시 후 사용자가 **이번 비활성 패키지 모두 활성화**를 추가 승인. 치과 iOS v89는 당시 이미 활성(실행자 단정 안 함), 나머지 치과Android v89·Lab iOS/Android v22는 에이전트가 활성화. PR 머지·웹 배포·스토어 업로드/출시는 하지 않음.
+- 소스: 치과 release/v2.2.5 `b0f72945c4b98aef44799d730eeb153ade1aa9c3`, 기공소 release/v1.0.6 `6e00a8ddeb704c56f455a2a6ae144bda17763b32`. 로컬/원격 일치·clean. main 및 기존 Production 태그(치과 v2.2.5.88, 기공소 v1.0.6.21) 대비 ios/android/package.json/yarn.lock/native patches 변화 없음. STG 검증·사용자 QA 이력 재사용, 기기/E2E 전수검사 반복 안 함. 스토어 공개 상태·상용 BE 반영까지 확인한 것은 아님.
+- Production: 치과 iOS **v89**, Android **v89** (target 2.2.5); 기공소 iOS **v22**, Android **v22** (target 1.0.6). 네 건 모두 **mandatory·rollout100·isDisabled=false**로 대상 버전에 공개. 게시 후 label/target/hash 대조, 활성화 후 각 라벨 재조회 확인. 스토어 새 바이너리 배포와 구분. Office iOS 업로드 후 검토 요청으로 일시 중단, 재개 시 이미 게시된 v89는 건너뛰고 나머지 3건 완료. 앱/플랫폼별 TMPDIR 격리·순차 빌드, index.js 명시.
+- PR 생성: [치과 #361](https://github.com/Innvoaid/dentlink-app/pull/361) release/v2.2.5→main, [기공소 #54](https://github.com/Innvoaid/dentlink-lab-app/pull/54) release/v1.0.6→main. 둘 다 Ready/Open·미머지, 배포 결과 본문 반영. Deploy 라벨 미부여: 해당 CI 실제 명령은 Development라 이번 Production CLI와 구분. PR 머지 시 태그/GitHubRelease 워크플로는 별도.
+- 로컬 정리 재점검: 웹/양앱 checkout 각1개, 로컬 main(master)+현재 release만. 양앱 clean. 웹은 기존 보존 대상 lab/scripts/i18n/ 인증 파일만 미추적; 비밀 파일 내용 미열람·미삭제. Metro·Android emulator·Simulator 앱·Reactotron·웹 dev server 없음, 부팅 iOS기기/3000·3005·8081·8082 listener 없음. 추가 삭제할 작업 없음, 기존 세션 정리 상태 유지.
+- 제품 소스 변경·DEV/STG 재배포 없음. 기존 QA Jira 상태를 비활성 업로드만으로 완료/공개 처리하지 않음. 개인 체크포인트·FE 요약·Claude 메모리 동시 갱신.
+- 다음: 사용자가 Production 실기기 확인. release→main PR 머지는 별도 대기. 사용자 요청 전 추가 배포/머지/리뷰 폴링 없음. 앱 적용: useCodePush가 앱 시작 때 checkForUpdate, 필수 업데이트는 다운로드 후 IMMEDIATE 적용. 비활성→활성 전환 자체의 별도 대기 기간은 없고 단말의 확인/다운로드 시점은 다름. 완전 종료 후 실행 안내. 필요한 확인 화면: 알림 진입/설정·권한 안내·푸시 랜딩, 치과 결제 내역/청구서 View. 실제 Production 단말 적용·크래시 무발생을 에이전트가 검증한 것으로 쓰지 않음.
+
+## 2026-11-23 저녁 — 이번 릴리즈 상용 배포 전환·로컬 정리 (당시 상태)
 
 - 사용자: 이번 릴리즈 웹·앱은 상용 배포 단계, 로컬 작업 종료. 알림센터 포함 이번 릴리즈 worktree·로컬 브랜치 정리 완료(상세 dentlink-fe.md 2026-11-23). 이후 요청 대기.
 
@@ -23,19 +77,19 @@
 - DL-17590 최종(사용자 재지시): 끝 마침표만 제거, 문장 사이 마침표("…with a screw. Ships as…")는 유지. 잠깐 쉼표로 바꿨던 커밋은 되돌림(웹 07b906cba #4940, 앱 487ce11b #359 push, PR 설명 복원). 웹·치과 앱 4개 문구 완전 동일.
 - 마감(11/23 17시대): 웹 #4940 사용자 머지(86d294600). 앱 #359 CodeRabbit 2건: 토글 접근성은 토글 제거로 해소, 건수 조회 실패 시 (0) 표시는 건수 없이 표시로 수정(f5c56bad, 필터 테스트 추가), 답글·resolve 완료. Jira: DL-17533·DL-17590 → Ready for Deploy(전환명 "요구사항에 대해 개발 완료") + 결과 댓글, DL-17202 설명에 추가 범위(결제 내역·Statements View) 반영 + 댓글. 앱 #359 머지·CodePush 전.
 
-## 2026-11-23 마감 — 이번 release 알림센터 FE 작업 종료 (현재 상태)
+## 2026-11-23 마감 — 이번 release 알림센터 FE 작업 종료 (당시 상태)
 
 - 사용자가 Jira DL-17557·DL-17548을 READY FOR QA로 변경(확인). DL-17541·17542·17545·17556 완료. 사용자 판단: 이번 release(웹 v1.94.0·치과 v2.2.5·기공소 v1.0.6)에 지금까지 나온 FE 작업은 모두 완료. 앱은 STG·DEV CodePush 완료, 웹 배포는 사용자.
 - 정리: DL-17548 세션(비실행, PR 머지)의 worktree `dentlink-client-dl17548`·`dentlink-app-dl17548`(clean, 머지 head와 동일)과 로컬 feat/DL-17548 삭제. ~/.codex 아래 Codex worktree는 손대지 않음.
 - 다음: 사용자 QA 결과·새 요청 대기. BE 필드 삭제 후 Swagger 재생성, 보류 DL-17535·17533·17469는 지시 시만.
 
-## 2026-11-23 저녁 — 앱 release CodePush 완료·로컬 정리 (현재 상태)
+## 2026-11-23 저녁 — 앱 release CodePush 완료·로컬 정리 (당시 상태)
 
 - 사용자 지시(웹은 사용자가 직접 배포, 앱만 STG·DEV, BE 상태 무관): 치과 release/v2.2.5(ebb4febf) STG iOS v360/Android v359·DEV v157/v157, 기공소 release/v1.0.6(6e00a8d) STG v76/v76·DEV iOS v54/Android v53 게시·활성. 포함: DL-17541 리뷰 후속·DL-17557·구 API/pushEnable 정리, 치과는 DL-17548(타 세션 머지분) 포함. 네이티브 변경 없음 확인. Jira DL-17557 배포 댓글(45249), 상태는 Ready for Deploy 유지.
 - 웹 PR #4935·#4938 포함 release/v1.94.0 배포는 사용자가 진행. 로컬 정리: 머지된 feat/DL-16140·api-cleanup·DL-17541·DL-17557(양앱), feat/DL-16140·api-cleanup·pushenable-type-cleanup(웹) 로컬 브랜치 삭제(모두 원격 PR head와 동일). 양앱 기본 checkout은 각 release, 웹 알림센터 worktree는 origin/release/v1.94.0 detached. 원격 브랜치는 유지.
 - 남음: BE 필드 삭제 후 Swagger 재생성, 의도적 보류 DL-17535·17533·17469(지시 시만).
 
-## 2026-11-23 저녁 — FE 관리 타입 pushEnable 선언 정리 PR (현재 상태, 머지 620d0187e)
+## 2026-11-23 저녁 — FE 관리 타입 pushEnable 선언 정리 PR (당시 상태, 머지 620d0187e)
 
 - 사용자 요청 "8곳 모두 정리": 웹 FE 관리 타입 user.types.ts(2)·employer.types.ts(1)·api.types.ts(5)의 pushEnable 선언 제거, pushEnable만 담던 미사용 DTO(UserPreferenceUpdateDto·UserPushPreferenceResponseDto·ApiResponseUserPushPreferenceResponseDto·UpdateUserPreferenceData)도 제거. 웹 PR #4938(feat/DL-16140-pushenable-type-cleanup 7cd525438 → release/v1.94.0), clinic·lab·admin tsc 통과, E2E 가드 NO_IMPACT. 실행 검증 생략(사용처 없음).
 - 양앱(release/v2.2.5·v1.0.6)은 생성 models 밖 pushEnable 없음 → 대상 없음. 남은 pushEnable은 Swagger 생성 파일뿐(BE 삭제 후 재생성). 배포 없음.
@@ -126,18 +180,18 @@
 - 리뷰 스레드 모두 해결 상태로 머지. 마지막 리뷰 이후 커밋의 재리뷰 없음은 사용자가 의도적으로 넘김.
 - 이후 STG만([[feedback_notification_center_stg_only]]). 다음 지시까지 대기.
 
-## 2026-11-20 — 웹 PR #4927 머지, 이후 STG만 (현재 상태)
+## 2026-11-20 — 웹 PR #4927 머지, 이후 STG만 (당시 상태)
 
 - 웹 PR #4927 머지, 웹 STG(release/v1.94.0)는 사용자 직접. 이후 웹·앱 DEV 무시, STG만([[feedback_notification_center_stg_only]]).
 - 사용자 지시로 앱만 release DEV CodePush: 치과 v155/v155, 기공소 iOS v52·Android v51.
 - 카드(최종 Jira): DL-17545·17556 완료(사용자 실기기 확인), DL-17541·17542 READY FOR QA(사용자 댓글로 재발 시 재검토).
 - DL-17535·DL-17533·DL-17469는 사용자가 의도적으로 하지 않은 것(남은 일로 올리지 않음, 지시 시에만).
 
-## 2026-11-20 — 양앱 PR 머지·release STG 배포 (현재 상태)
+## 2026-11-20 — 양앱 PR 머지·release STG 배포 (당시 상태)
 
 - 사용자 머지: 치과 PR #354→release/v2.2.5(c3cea104), 기공소 PR #50→release/v1.0.6(62b6d9f). release에서 STG만 CodePush: 치과 iOS v358·Android v357, 기공소 v74/v74. DEV 미배포(이번 분 미포함). 로컬은 feat/DL-16140 복귀(내용 동일). 웹 PR #4927 미머지.
 
-## 2026-11-20 — DL-17542 보완·리뷰 반영·웹 PR #4927 (현재 상태, 이번 분 미배포)
+## 2026-11-20 — DL-17542 보완·리뷰 반영·웹 PR #4927 (당시 상태, 이번 분 미배포)
 
 - 모두 읽음 낙관적 업데이트: 치과 fbead3ea, 기공소 d485f19, 웹 feat/DL-17542 → PR #4927(release/v1.94.0). Jira Ready for Deploy.
 - PR #354 CodeRabbit 4건 반영·resolve(4a821c24), 기공소 동일 코드 fc18c7d. 
@@ -167,7 +221,7 @@
 - 17541 사용자 실기기 테스트(11/20): 양OS·DEV/STG·3종 푸시·3가지 앱 상태·양방향 모두 재현 안 됨 → 코드 수정 보류, 제보자 재현 조건 확인 우선.
 - 지금 작업하지 않음. 사용자 재개 지시 때 착수.
 
-## 2026-11-20 — DL-17545 앱개발자 방향 승인, 구현 대기(현재 상태)
+## 2026-11-20 — DL-17545 앱개발자 방향 승인, 구현 대기(당시 상태)
 
 - 원인(RN 0.82.1 코드 확인): 홈 헤더가 stickyHeaderIndices 안 → 보이는 위치는 네이티브로 바로 이동, Pressability가 누를 때 잰 위치(shadow tree)는 JS 지연 반영. Android는 누르는 중 움직임을 이 늦은 위치로 재확인해 클릭 취소. iOS 정상 이유는 RN 주석 근거(네이티브 미확인).
 - 사용자가 Slack C09613TBE5A 스레드 1795145849.142299에 공유·의견 요청. 수정 방향: 홈 헤더를 스크롤과 분리해 고정(양앱·양OS 공통, JS만).
@@ -178,7 +232,7 @@
 - 사용자 지시: 여기까지 11/19 작업. 치과 PR354 e7bc78e1·기공소 PR50 dca6220 미머지, 웹 PR4903 머지·배포. CodePush 치과 STG v356/v355·DEV v153, 기공소 STG v72·DEV v50/v49.
 - 남은 개발: DL-17535(검토 완료) → DL-17533(범위 정의부터). 다음은 11/20 작업 준비.
 
-## 2026-11-19 밤 — 브레이크포인트(현재 상태)
+## 2026-11-19 밤 — 브레이크포인트(당시 상태)
 
 - 치과 348b7fe0: STG iOS v356/Android v355, DEV v153/v153. 기공소 116f77f: STG v72/v72, DEV iOS v50/Android v49. 웹은 PR4903 머지본 배포 완료, 이후 변경 없음.
 - PR #354·#50 본문에 11/19 카드(치과 17496·17501·17506·17521·17524·17529·17537, 기공소 17529·17537) 반영. PR 미머지.
@@ -423,13 +477,6 @@
 - **검증:** Web 관련57 + 정상훅 config49/hooks89·Clinic/Lab/Admin타입·lint 통과. Office 관련61·lint, 실제DEV GET OWNER8항목/mapper일치 및 다른권한fixture 확인. Lab 관련50(타입보완후영향23 재통과)·lint. 앱 전체타입은 기존Office6/Lab5만 남음. 순수노출/저장가드 변경으로 전체화면·기기검증 반복 안 함. 실제모든권한계정·FCM·실기기QA로 확대하지 않음.
 - **현재 영향:** 변경은 feature/기존PR에만 있고 배포·CodePush·PR병합 없음. 이전 DEV 배포 유지. 신규네이티브/라이브러리/불필요한테스트파일 추가 없음.
 - **다음 재개:** 사용자는 새 자료 제공을 알렸으나 이번은 Swagger 우선범위. 새설정디자인 대조/반영은 별도. 내일 요청 시 새 CodeRabbit/개발자리뷰 대응; Office cold-start 다른병원credit링크 중복판정 추가의견1건도 포함. 새리뷰·Swagger자동조회/재요청/폴링 없이 오늘마감·대기. Swagger 하위값보존 문구와 사용자 전체ON/OFF 합의 차이는 기존확인사항으로 유지.
-
-
----
-name: 통합알림센터 11/16 현황 확인
-description: 웹·양앱 정식 PR 전환 및 최신 기준 통합 완료, 미배포·리뷰 승인 대기
-type: project
----
 
 2026-11-16 사용자 최종 변경: 앱 코드 변경마다 시뮬/에뮬 검증을 필수로 반복하지 않는다. 최초 기능 개발·사용자 요청·크래시/랜딩/권한/네이티브 등 구체 위험이 있을 때 필요한 범위만 실행한다. 저위험 리뷰/타입/문구 정리는 관련 테스트·정적검사 중심이고 미변경 동작의 기존 근거를 재사용한다. 단순 SHA/PR base 변경만으로 기기 재검증하지 않는다. 기존 공통 지침의 일괄 필수 문구를 정본에서 교체했고 제품코드/배포 변경은 없다. 이번 준비는 마감, 추가 리뷰·BE 후속 대기.
 

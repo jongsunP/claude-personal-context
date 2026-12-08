@@ -1,8 +1,10 @@
 ---
 name: 기공소 전용 주문 상세
-description: DL-17717 기공소 웹 환자·배송 개편과 DL-17718 자체 구현 준비
+description: DL-17717 기공소 웹 개편과 DL-17718 기공소앱 플래닝(12/8, 구현 지시 대기)
 type: project
 ---
+
+2026-12-08 DL-17718 기공소앱 플래닝(구현 전). 워크트리 /Users/parkjongsun/Repository/worktrees/dentlink-lab-app-dl-17718, feat/DL-17718(origin/main@7e58ef9), 제품 변경 없음. 앱 시안은 새 Figma 파일 Fq4EuqKyvylml1zHEancrn 109:13089(기본 화면 1장, DL-17788 Mimi 진행 중). 현재 앱 주문 상세는 웹 WebView + 링크톡 FAB만 네이티브. Api.ts엔 기공소 피드백 외 API 생성돼 있고 서비스는 대부분 신규. 예비 난이도 상·약 5~7주, 12/21 마감에 앱 전체는 어려움. 결정 대기: 웹 배포·앱 전환 순서, 전체 네이티브 vs 혼합, 앱 출력 지원. 상세는 codex-personal-context projects/dentlink-lab-order-detail-dl-17717.md 맨 위.
 
 2026-12-08 기공소 웹 주문 상세 본문 최대 1300px·30px 여백, 치식도 배경 255~420px(그림 고정), 피드백 최근 주문 3건·주문당 의견 무제한·새 탭·읽지 않은 등록/수정 NEW·취소 등 리메이크 현재 피드백 노출 반영. 실제 모의 주문 브라우저 및 테스트 29개 확인. 작업 브랜치 feat/DL-17717, 원격·로컬 47e467915. 확정 웹 작업 완료. Frankie가 피드백 API 또는 기공소앱 후속 시안을 알릴 때까지 대기. 웹은 실데이터·서버 읽음 연동, 앱은 시안 검토부터 재개. PR·통합 QA는 별도 착수 전. 자세한 디자인 불일치와 검증은 개인 Git 체크포인트 12월 8일 절.
 

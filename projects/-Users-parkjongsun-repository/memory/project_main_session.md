@@ -5,6 +5,8 @@ metadata:
   type: project
 ---
 
+2026-12-04 Codex 메인 인계: 기존 Notion 페이지의 API 조회 사전조사는 전용 대화 `01a24052-ec82-7011-8e21-6896946b7c1e`에서 진행한다. 대상 페이지와 읽을 내용은 사용자 확인 대기. 작업 경로는 `codex-personal-context/projects/dentlink-fe.md`에 기록했다.
+
 2026-11-12 사용자 확정: 에이전트(사무실 Codex, 사무실 Claude Code, 집 Codex, 집 Claude Code, 이후 추가분)마다 **메인세션은 하나**이고 각자 따로 운영한다. 메인끼리 메시지·통제 없음. 공통 기록은 codex-personal-context에만, 회사 저장소(`~/.codex`, `~/.claude`)에는 그 에이전트 실행에 필요한 것만 둔다. 정본은 codex `projects/dentlink-fe.md` Session Ownership.
 
 | 에이전트 | 메인세션 | 폴더 |
