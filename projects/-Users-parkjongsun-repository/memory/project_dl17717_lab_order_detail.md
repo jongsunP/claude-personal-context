@@ -1,6 +1,6 @@
 ---
 name: 기공소 전용 주문 상세
-description: DL-17717 기공소 웹 개편과 DL-17718 기공소앱 주문 상세 네이티브 전환(12/8 플래닝 마감·치과앱 #376 정렬, 구현 지시 대기) — DL-17718 현재 상태 블록 참조
+description: DL-17717 기공소 웹 개편과 DL-17718 기공소앱 주문 상세 네이티브 전환(12/8 1단계 API·로직·진입 완료·미커밋, 2단계 UI는 시안 대기) — DL-17718 현재 상태 블록 참조
 type: project
 ---
 
@@ -35,7 +35,20 @@ type: project
 
 2026-12-08 18:24 KST까지 Figma 댓글 조회. 웹 47e467915 이후 연관 피드백은 주문 수 무관 최근 피드백 5건으로 변경. 배송 달력 조회용 날짜 색 원(현재 점), 알림 설정 치과 피드백(구성원별 기본 ON, OFF 시 푸시·인박스 중단) 확인. 책임자·담당자 변경 정책은 논의 중. 제품 수정은 별도 요청 대기.
 
-## DL-17718 기공소앱 주문 상세 네이티브 전환 — 현재 상태 (2026-12-08 플래닝 마감, 구현 전)
+## DL-17718 기공소앱 주문 상세 네이티브 전환 — 현재 상태 (2026-12-08 1단계 완료, UI 전)
+
+**상태(최신)**: 사용자 "1단계 시작" 지시로 시안 없이 가능한 1단계(API·노출/계산 로직·진입 처리, UI 없음)를 구현했다. Jira DL-17718 진행 중. 미커밋(커밋·push·PR 지시 없음). Parity 문서 상태 In Progress, In·Adapt 42행 Approved.
+**재개 시점**: ① Mimi 시안(DL-17788) 완료를 사용자가 알려주면 2단계(상태 변경 시트·화면 골격)부터, ② 사용자가 시안 없이 화면 골격 착수를 지시하면, ③ 커밋 지시가 오면 커밋.
+
+**1단계 결과(앱 워크트리, 모두 untracked + queryKey.ts 19줄 수정)**
+- API: `src/services/labOrderDetail.service.ts`·`labOrderDetail.types.ts`·`codes.service.ts`, `src/queries/useLabOrderDetailQueries.ts`·`useCodesQueries.ts`. 조회 키에 employer·employee 포함(isScopeCurrent), 무효화 맵 `LAB_ORDER_DETAIL_INVALIDATE_KEYS`(웹 대비 LAB_SEARCH_ORDER 추가). 임시 삭제·next-order·remake-draft·PATCH remake 제외.
+- 로직+Jest: `src/configs/utils/orderDetailStatusChange.ts`·`orderDetailVisibility.ts`·`orderDetailDelivery.ts`·`orderDetailAccess.ts`·`orderDetailTimeline.ts`(치과 복사)·`orderDetailFile.ts`·`orderDetailWorkflow.ts`·`casePreferenceDisplay.ts`·`orderDetailEntry.ts`(tab 기본 DETAIL, tracking-details·Case Preference). `__tests__/utils/`에 테스트, deepLink.test.ts에 기공소 주문 상세 4건 추가.
+- 검증: tsc 새 파일 오류 0(기존 무관 6건), eslint 통과, Jest 33/34 스위트·420건 통과(App.test.tsx는 RNGestureHandler 네이티브 모듈 부재로 기존 실패, 무관).
+- DEV 403(앱 기공소 테스트 계정, 조회만): 자체 주문 하위 조회 15종 200. 다른 기공소 주문은 상세·추가금 403/1018, 공정 이력·승인 400/1014, 출고 예정일 400/4004, 나머지 200 → 로그아웃 403 없음, fetcher 수정 불필요. 접근 가능한 다른 기공소(isDifferentLab) 주문과 쓰기 API는 미확인.
+- 열린 판단(문서 Q11~Q14): 보류 해제 후 상태 NEW(웹 표시) vs IN_PROGRESS(주석) → 2단계 DEV 실행 때 확인, 배송 없는 상품 제작 전환은 acceptOrder(웹 그대로), 미리보기 조건은 기공소 웹 기준, 덴처 productId 11종 상수 복사.
+- 다음(2단계~): 화면 골격·상태 변경 시트 → 출고일·추가금·의사/담당자·취소·배송 → 표시 섹션·하단 5개·i18n → OrderDetailScreen.test 갱신·RootNavigator 제외 처리·정리.
+
+### 플래닝 기준 (2026-12-08 플래닝 마감 내용, 계속 유효)
 
 **상태**: 플래닝 마감. 시안(DL-17788, Mimi) 작업 중이라 사전 플래닝으로 진행했다. 제품 코드 변경 없음. 구현 지시 대기.
 **재개 시점**: ① 사용자가 구현 착수를 지시하면(시안 없이 가능한 1단계부터) 또는 ② Mimi 시안 완료를 사용자가 알려주면.
