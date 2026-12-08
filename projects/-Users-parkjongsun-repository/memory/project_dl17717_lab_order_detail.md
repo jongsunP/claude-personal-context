@@ -4,6 +4,16 @@ description: DL-17717 기공소 웹 개편과 DL-17718 기공소앱 주문 상�
 type: project
 ---
 
+## 2026-12-08 · 배송 달력·연관 피드백 푸시 및 웹 댓글 재점검
+
+**웹 작업 대기.** 현재 Frankie가 추가로 조치할 일은 없다. 새 피드백 조회·읽음 API, 치과 피드백 알림 설정 키, 책임자·담당자 변경 정책 중 하나가 확정되면 해당 항목부터 재개한다. 기공소앱과 통합 QA는 별도 일정이다.
+
+- 웹 `feat/DL-17717`의 배송 달력 커밋 `f3331e38d`를 원격에서 확인했다. DLOS Calendar에 날짜 선택을 끄는 옵션과 색 원 표시를 추가했다. 월 이동은 헤더 화살표만 사용한다. 단일 일정은 최신 시안의 색 원, 같은 날 여러 일정은 기존 설명의 두 점을 적용했다. 3건 이상이면 기존 범례 순서의 앞 두 색을 쓰고 범례에는 전체 일정을 표시한다. [시안과 댓글](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=971-29439#2038330753)
+- 푸시 후 웹 워크트리의 `OrderFeedback.tsx`와 테스트에 연관 피드백 최근 5건을 반영했다. 주문 수와 무관하게 피드백 작성 시각 내림차순으로 정렬한다. 원 주문 링크와 새 탭 동작을 유지하고, Good·Bad·업데이트 표시는 노출 5건을 기준으로 한다. 현재 주문 피드백에는 제한을 적용하지 않는다. 작성 시각이 없거나 유효하지 않으면 유효한 시각 뒤에서 입력 순서를 유지한다. 두 파일은 `0ff5b438e`로 푸시했다. 원격과 로컬 HEAD가 일치하고 작업 트리는 깨끗하다. [최종 답글](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1036-33922#2038414212)
+- DLOS 달력 11건, Lab 배송 9건, 피드백 7건 통과. 로컬 모의 주문에서 단일 날짜의 28px 색 원, 날짜 클릭 시 표시 월 유지, 12월↔1월 이동 및 다섯 주문의 피드백 여덟 건 중 최신 다섯 건·원 주문 링크·Good 3/Bad 2를 확인했다.
+- 주문 상세 페이지 댓글 47개와 파일의 최근 답글을 다시 대조했다. 최신 답글은 최근 피드백 5건이고, 현재 확정된 웹 주문 상세 UI에 추가로 반영할 사항은 찾지 못했다. 피드백 조회·읽음은 새 API를 기다린다. 책임자·담당자 변경은 정책 논의 중이다.
+- 별도 알림 설정에서 새 ‘치과 피드백’ 항목은 서버가 내려주는 구성원별 카테고리와 웹 채널 설정에 따라 표시된다. 현재 공용 `FEEDBACK`의 기공소 한글 표시는 ‘피드백’이다. 서버가 실제 사용할 키가 정해지면 설정 행의 ‘치과 피드백’ 문구와 기본값·저장·푸시/인박스 발송을 확인한다. [알림 설정 댓글](https://www.figma.com/design/ym8uOJWIJevDHW3D2FhNNt/?node-id=1036-35033#2038391835)
+
 2026-12-08 18:24 KST까지 Figma 댓글 조회. 웹 47e467915 이후 연관 피드백은 주문 수 무관 최근 피드백 5건으로 변경. 배송 달력 조회용 날짜 색 원(현재 점), 알림 설정 치과 피드백(구성원별 기본 ON, OFF 시 푸시·인박스 중단) 확인. 책임자·담당자 변경 정책은 논의 중. 제품 수정은 별도 요청 대기.
 
 ## DL-17718 재개 요약 (2026-12-08 기준, 구현 전)
@@ -32,7 +42,7 @@ type: project
 - Q10: 웹 #5012는 clinic/ 4파일뿐 → 겹침 없음. 기공소 보류 해제 = revisions(PENDING_ORDER→IN_PROGRESS).
 - 남은 질문: Q1 시안 없는 화면·Q8 치식도 생략 이유(Mimi), Q4 Amplitude productType(데이터팀, 기본안은 치과앱 값).
 
-**구현 메모**: 웹 상태 전환 mutation은 lab/src/lib/OrderDetailForm/useOrderDetailForm.ts, 노출 조건은 shared/ui/.../useOrderDetailTitleButtons.ts. 앱 서비스는 주문 조회·파일·승인 조회·링크톡·유저뿐이라 나머지 서비스/쿼리 신규(Api.ts는 생성 그대로). RootNavigator.tsx:187-200의 주문 상세 조회 이벤트 제외 복원. 기존 테스트 2개(OrderDetailScreen.test.tsx, deepLink.test.ts) 갱신. 네이티브 모듈 없음 예상 → CodePush. 치과앱 #376(src/features/orderDetail 32파일)과 docs/migration을 참고.
+**구현 메모**: 주문 상세에서 남는 WebView 연관: 결제 정책 이동은 기공소에서 실행 안 되던 코드(웹 예상 비용 패널이 serviceType !== LAB일 때만)라 대체 없음, MediaPreviewModal은 AUTO 디자인 승인 미리보기(LOD-022)에 그대로 사용(렌더러라 유지). 앱 전체 WebView 제외가 최종 목표지만 이번 작업은 주문 상세만 — 남는 것은 헬프센터·결제수단(바꿀 수 있음), Eximbay 등록창·로컬 정책 HTML·파일 미리보기(남음). 웹 상태 전환 mutation은 lab/src/lib/OrderDetailForm/useOrderDetailForm.ts, 노출 조건은 shared/ui/.../useOrderDetailTitleButtons.ts. 앱 서비스는 주문 조회·파일·승인 조회·링크톡·유저뿐이라 나머지 서비스/쿼리 신규(Api.ts는 생성 그대로). RootNavigator.tsx:187-200의 주문 상세 조회 이벤트 제외 복원. 기존 테스트 2개(OrderDetailScreen.test.tsx, deepLink.test.ts) 갱신. 네이티브 모듈 없음 예상 → CodePush. 치과앱 #376(src/features/orderDetail 32파일)과 docs/migration을 참고.
 
 **다음 단계**: 사용자 구현 지시 대기 → Draft 행 승인 → 시안 확인 → 서비스·쿼리·노출 조건 계층부터. 상세 경위는 codex-personal-context projects/dentlink-lab-order-detail-dl-17717.md.
 
