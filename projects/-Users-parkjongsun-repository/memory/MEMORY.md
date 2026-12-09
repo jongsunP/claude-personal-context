@@ -1,4 +1,4 @@
-- [기공소 전용 주문 상세 DL-17717·DL-17718](project_dl17717_lab_order_detail.md) — 웹 피드백 API 대기. 앱 DL-17718 12/9 앱 시안 전체 반영(치식도 제외)·미커밋, 판단 대기 항목·커밋 확인 대기. "현재 상태" 블록에 재개 절차.
+- [기공소 전용 주문 상세 DL-17717·DL-17718](project_dl17717_lab_order_detail.md) — 웹 피드백 API 대기. 앱 DL-17718 12/9 시안 반영·사용자 결정(치식도·메모 500MB·버튼·배송 웹 규칙) 반영·미커밋, 더보기 질문 답·커밋 확인 대기. "현재 상태" 블록에 재개 절차.
 - [DL-17594 기공소 가입 주소 검색](project_dl17594_lab_signup_postcode.md) — 웹 Draft PR #5004, CodeRabbit 전체 리뷰 완료·수정 요청 0건.
 - [DL-17674 치과 피드백 알림 설정](project_dl17674_feedback_notification.md) — 사용자 단위 표시·저장 모의 확인, BE 응답과 기존 설정 이관 QA 대기.
 - DL-17727 치과 웹 신규 픽업 PR #5009와 문구 후속 #5013이 웹 1.96.0에 병합됨(후속 70d5defa8). 사용자 배포 완료 보고, Jira READY FOR QA 확인. 비용 대상 없음·혼합 로컬 모의 검증 완료, 배포 환경 QA 대기. 개인 컨텍스트 projects/dentlink-pickup-confirmation-dl-17727.md 참조.
@@ -50,6 +50,7 @@
 - [npm 캐시 권한 문제](user_npm_cache_permission.md) — ~/.npm 일부 root 소유, optional dep 조용한 설치 실패 원인
 
 ## Feedback
+- [시안은 디자인 참조, 정책은 웹](feedback_design_reference_logic_web.md) — 12/9: 로직·한도·규칙은 웹(없으면 치과앱) 기준, 시안과 다름은 문서 체크 후 알림
 - [새 세션 모델·추론은 현재 선택과 동일](feedback_new_session_current_model_reasoning.md) — 11/24: 매 생성 직전 메인 설정 확인·동일 적용. 고정 최고값/fallback 폐기, 확인 불가면 질문. 기존 세션 유지.
 - [알림센터 이후 STG만](feedback_notification_center_stg_only.md) — 11/20부터 웹·앱 DEV 무시, 배포·확인·보고는 STG 기준
 - [앱 기기 테스트는 로컬 DEV](feedback_app_local_test_dev.md) — 11/23: 따로 지시 없으면 시뮬·에뮬 확인은 항상 로컬 DEV 빌드·DEV API·DEV 계정
