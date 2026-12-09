@@ -1,6 +1,6 @@
 ---
-name: LBX 원본 최신화 및 스테이징 전달
-description: 2026-11-26 원본 master 병합, 별도 stage PR4966, 운영 홀드와 사용자 병합/배포 경계
+name: LBX 최종 배포 및 마감
+description: 1.96.1 세 환경 배포, 로컬 전용 자원 정리 및 후속 작업 재개 기준
 type: project
 ---
 
@@ -40,3 +40,6 @@ PR #4998 stage 병합 및 해당 커밋 Admin Stage 배포 성공. 운영 보류
 
 [PR #5037](https://github.com/Innvoaid/dentlink-client/pull/5037)이 12월 8일 11:54 KST에 release/v1.96.1로 병합됐다. GitHub의 병합 커밋 74efd2d7b와 동일한 원격 릴리즈 HEAD를 확인했다. 어드민 1.96.1 배포 완료는 사용자가 확인했다. 원본 feature/DL-16387은 로컬·원격 모두 aacc8c302이며 기존 워크트리는 깨끗하다. 후속 작업은 사용자가 문제를 알려주면 이 원본과 병합 커밋을 기준으로 재개한다.
 - 2026-12-08 후속. DEV 백엔드 #2808에 맞춰 어드민 Baby·Mother 드롭다운에서 useIntersectionObserver 무한 스크롤로 10건씩 조회한다. 원본 feature/DL-16387@dde229207, 릴리즈 전달 feat/DL-16387-mother-pagination@79c9b1de5, Draft PR https://github.com/Innvoaid/dentlink-client/pull/5043 → release/v1.96.1. 모의 테스트 21건씩 및 Chromium 10→20→23건 확인. 후속분 미병합·미배포.
+- 2026-12-08. LBX Baby·Mother 생성 모달의 Mother 번호 무한 스크롤 PR #5043이 15:23 KST에 release/v1.96.1로 병합됐다(7168511c3). 재배포 완료는 사용자 확인. 원본 feature/DL-16387@dde229207과 릴리즈 파일 트리가 일치한다. 병합된 로컬 전달 브랜치만 정리했고 원격과 원본 워크트리는 유지했다. 후속 요청까지 대기.
+- 2026-12-08 최종 마감. 사용자 확인으로 release/v1.96.1의 LBX 후속 PR #5043까지 개발·스테이징·상용 모두 배포 완료. 원본 feature/DL-16387 유지. 남은 작업 없음.
+- LBX 최종 마감(2026-12-08). 사용자 확인으로 release/v1.96.1 기준 개발·스테이징·상용 배포 완료. PR #5037, #5043. 원격 원본 feature/DL-16387@dde229207과 릴리즈 병합 7168511c3의 파일 트리 일치 확인. 전용 로컬 원본·전달 브랜치 및 워크트리 제거, 원격 브랜치 유지. 현재 업무 목록에서 제외. 후속 이슈는 메인에서 projects/dentlink-client-lbx.md와 최신 Git 상태를 확인해 새로 시작한다.

@@ -33,6 +33,11 @@
       "usageCount": 0,
       "lastUsedAt": 1794306160630,
       "lastUsedNumStartups": 0
+    },
+    "cc-plugin-verbs@builtin": {
+      "usageCount": 0,
+      "lastUsedAt": 1796751166027,
+      "lastUsedNumStartups": 0
     }
   }
 }
