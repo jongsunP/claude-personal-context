@@ -50,6 +50,7 @@
 - [npm 캐시 권한 문제](user_npm_cache_permission.md) — ~/.npm 일부 root 소유, optional dep 조용한 설치 실패 원인
 
 ## Feedback
+- [브레이크포인트 정리 형식](feedback_breakpoint_summary.md) — 12/10 유지 지시: FE 잔여 확인 → 작업 브랜치 커밋·푸시 → 고정 제목 요약 → 기록 원격화, PR은 사용자 결정
 - [시안은 디자인 참조, 정책은 웹](feedback_design_reference_logic_web.md) — 12/9: 로직·한도·규칙은 웹(없으면 치과앱) 기준, 시안과 다름은 문서 체크 후 알림
 - [새 세션 모델·추론은 현재 선택과 동일](feedback_new_session_current_model_reasoning.md) — 11/24: 매 생성 직전 메인 설정 확인·동일 적용. 고정 최고값/fallback 폐기, 확인 불가면 질문. 기존 세션 유지.
 - [알림센터 이후 STG만](feedback_notification_center_stg_only.md) — 11/20부터 웹·앱 DEV 무시, 배포·확인·보고는 STG 기준
