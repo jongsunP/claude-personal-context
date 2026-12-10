@@ -40,7 +40,7 @@ type: project
 - 12/10 시안: 하단 바 링크톡+상태 변경, 바로가기 줄(파일·추가금·메모·타임라인), 앵커 탭 고정·섹션 이동, 더보기 제거, 바로가기 4개 전체 화면. 모두 구현(시트를 전체 높이로 띄우는 방식, 앱 문서 Q29).
 - 시안과 다름: 추가 정보 항목은 웹 기준(Q27), ZIP 다운로드 미구현·결정 대기(Q28), 피드백 섹션 API 대기(Q30), 리메이크 버튼·보류 사유 시트(Q26 유지).
 - 디자이너가 12/10 10:12 "조금만 수정할게요" → 재확인 필요할 수 있음. 컴포넌트 설명 목록: side-session-notes dl17718-figma-descriptions-20261210.md.
-- 검증: tsc 기존 6건, eslint 0, Jest 336건. 기기 확인은 사용자 허락 후(iPhone 17 Pro 시뮬에 DEV 앱, Metro 8081). 정본: codex-personal-context projects/dentlink-lab-order-detail-dl-17717.md.
+- 검증: tsc 기존 6건, eslint 0, Jest 336건. 12/10 iOS 17 Pro 기기 확인 후 앵커 탭 위치·상태바 배경막 수정, 메모를 새 시안 353:17303(위쪽 입력 카드)으로 교체. 미확인: 키보드·파일 선택·Android. 정본: codex-personal-context projects/dentlink-lab-order-detail-dl-17717.md.
 
 ## DL-17718 기공소앱 주문 상세 네이티브 전환 — 현재 상태 (2026-12-09 2단계 구현·로컬 DEV 기기 확인, 미커밋)
 
