@@ -1,4 +1,4 @@
-- [기공소 전용 주문 상세 DL-17717·DL-17718](project_dl17717_lab_order_detail.md) — 웹 피드백 API 대기. 앱 DL-17718 12/9 시안 반영·사용자 결정(치식도·메모 500MB·버튼·배송 웹 규칙) 반영·미커밋, 더보기 질문 답·커밋 확인 대기. "현재 상태" 블록에 재개 절차.
+- [기공소 전용 주문 상세 DL-17717·DL-17718](project_dl17717_lab_order_detail.md) — 웹 피드백 API 대기. 앱 DL-17718 12/10 시안 재확인(바로가기·앵커 탭·하단 바·전체 화면) 반영·미커밋, 기기 확인·ZIP 여부·커밋 대기.
 - [DL-17594 기공소 가입 주소 검색](project_dl17594_lab_signup_postcode.md) — 웹 Draft PR #5004, CodeRabbit 전체 리뷰 완료·수정 요청 0건.
 - [DL-17674 치과 피드백 알림 설정](project_dl17674_feedback_notification.md) — 사용자 단위 표시·저장 모의 확인, BE 응답과 기존 설정 이관 QA 대기.
 - DL-17727 치과 웹 신규 픽업 PR #5009와 문구 후속 #5013이 웹 1.96.0에 병합됨(후속 70d5defa8). 사용자 배포 완료 보고, Jira READY FOR QA 확인. 비용 대상 없음·혼합 로컬 모의 검증 완료, 배포 환경 QA 대기. 개인 컨텍스트 projects/dentlink-pickup-confirmation-dl-17727.md 참조.
