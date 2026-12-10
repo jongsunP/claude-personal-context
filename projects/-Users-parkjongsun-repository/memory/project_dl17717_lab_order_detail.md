@@ -9,6 +9,7 @@ type: project
 - `origin/feat/DL-17718` `2553a0c` 1커밋·150파일, 로컬=원격·clean. PR 미생성(지시 대기).
 - Figma 13:48 이후 새 댓글 없음, 추가 FE 없음. tsc 기존 6건·eslint 변경 파일 0·Jest 427 통과(App.test 기존 실패).
 - 남은 일: PR, 피드백 섹션(Q30), 통합 QA(실주문 CAD·파일 다운로드·메모 등록·상태 변경 제출·키보드), 웹 정리 PR(Q9), Amplitude, ZIP 후속, Jira 갱신.
+- Figma 사후 점검: 2차 재확인 이후 새 노드는 피드백 섹션뿐(현 주문 피드백 접힘 상태 424:25549, 연관 피드백 접힘). Q30 재개 때 반영. 기존 노드 수정은 ID로 못 봐서 PR 전 눈 대조 권장. Jira는 진행 중 유지, 갱신은 PR 후.
 - 정본: codex-personal-context projects/dentlink-lab-order-detail-dl-17717.md 브레이크포인트 블록(공유 정보·임의 판단·문제 포함).
 
 ## 2026-12-10 · DL-17718 시안 2차 재확인·양 OS 확인 (최신)
