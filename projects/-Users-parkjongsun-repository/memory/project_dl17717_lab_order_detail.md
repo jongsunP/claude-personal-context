@@ -9,6 +9,7 @@ type: project
 - `origin/feat/DL-17718` `2553a0c` 1커밋·150파일, 로컬=원격·clean. PR 미생성(지시 대기).
 - Figma 13:48 이후 새 댓글 없음, 추가 FE 없음. tsc 기존 6건·eslint 변경 파일 0·Jest 427 통과(App.test 기존 실패).
 - 남은 일: PR, 피드백 섹션(Q30), 통합 QA(실주문 CAD·파일 다운로드·메모 등록·상태 변경 제출·키보드), 웹 정리 PR(Q9), Amplitude, ZIP 후속, Jira 갱신.
+- 책임자·담당자(12/10 사용자 확정, Figma 댓글 401:33396): 책임자 탭=책임자 변경 시트, 담당자 탭=담당자 변경 시트, API 동일, 웹 책임자 프로필 카드는 앱에 없음. 현재 구현 그대로. 열린 질문: 책임자 없는 주문의 지정 진입점 없음.
 - 로컬 실행: 워크트리 Metro는 ~/.local/share/dentlink-local-runtime/lab-metro-8082-dl17718.command(8082), 기존 lab-metro-8082.command는 원본 checkout 기준이라 이 작업 확인엔 쓰지 않음.
 - Figma 사후 점검: 2차 재확인 이후 새 노드는 피드백 섹션뿐(현 주문 피드백 접힘 상태 424:25549, 연관 피드백 접힘). Q30 재개 때 반영. 기존 노드 수정은 ID로 못 봐서 PR 전 눈 대조 권장. Jira는 진행 중 유지, 갱신은 PR 후.
 - 정본: codex-personal-context projects/dentlink-lab-order-detail-dl-17717.md 브레이크포인트 블록(공유 정보·임의 판단·문제 포함).
