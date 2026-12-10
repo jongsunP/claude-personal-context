@@ -1,8 +1,15 @@
 ---
 name: 기공소 전용 주문 상세
-description: DL-17717 기공소 웹 개편과 DL-17718 기공소앱 주문 상세 네이티브 전환(12/10 시안 2차 재확인 반영·iOS/Android 로컬 DEV 확인 완료, 미커밋·커밋 지시 대기) — DL-17718 현재 상태 블록 참조
+description: DL-17717 기공소 웹 개편과 DL-17718 기공소앱 주문 상세 네이티브 전환(12/10 브레이크포인트: origin/feat/DL-17718 2553a0c 커밋·푸시, PR 미생성, 피드백 섹션은 웹 API 대기) — DL-17718 현재 상태 블록 참조
 type: project
 ---
+
+## 2026-12-10 · DL-17718 브레이크포인트 (최신)
+
+- `origin/feat/DL-17718` `2553a0c` 1커밋·150파일, 로컬=원격·clean. PR 미생성(지시 대기).
+- Figma 13:48 이후 새 댓글 없음, 추가 FE 없음. tsc 기존 6건·eslint 변경 파일 0·Jest 427 통과(App.test 기존 실패).
+- 남은 일: PR, 피드백 섹션(Q30), 통합 QA(실주문 CAD·파일 다운로드·메모 등록·상태 변경 제출·키보드), 웹 정리 PR(Q9), Amplitude, ZIP 후속, Jira 갱신.
+- 정본: codex-personal-context projects/dentlink-lab-order-detail-dl-17717.md 브레이크포인트 블록(공유 정보·임의 판단·문제 포함).
 
 ## 2026-12-10 · DL-17718 시안 2차 재확인·양 OS 확인 (최신)
 
