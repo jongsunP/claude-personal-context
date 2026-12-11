@@ -1,4 +1,4 @@
-- [기공소 전용 주문 상세 DL-17717·DL-17718](project_dl17717_lab_order_detail.md) — 웹·앱 공통 확정 결정은 개인 컨텍스트 체크포인트 맨 위. 앱 feat/DL-17718 7583fc9 푸시(시안 최종 점검·연관 피드백 펼침·하단 바 안전 영역·추가 정보 탭 이동·상태 진행 단계 반영), 이후 E2E·Amplitude 후속(DL-17877·17871) 95e6978 푸시·세 카드 앱 상황 댓글·Jira 상태는 웹 에이전트가 이동. 12/11 b17ce62 추가 정보 하단 흰 영역 제거·접기 튐 없이(사용자 결정). PR 미생성, 피드백 데이터 BE 대기.
+- [기공소 전용 주문 상세 DL-17717·DL-17718](project_dl17717_lab_order_detail.md) — 웹·앱 공통 확정 결정은 개인 컨텍스트 체크포인트 맨 위. 앱 feat/DL-17718 7583fc9 푸시(시안 최종 점검·연관 피드백 펼침·하단 바 안전 영역·추가 정보 탭 이동·상태 진행 단계 반영), 이후 E2E·Amplitude 후속(DL-17877·17871) 95e6978 푸시·세 카드 앱 상황 댓글·Jira 상태는 웹 에이전트가 이동. 12/11 b17ce62 추가 정보 하단 흰 영역 제거·접기 튐 없이(사용자 결정). fa1cfc5 앵커 탭 선택 규칙 통일(짧은 섹션 건너뜀 해결). PR 미생성, 피드백 데이터 BE 대기.
 - [DL-17594 기공소 가입 주소 검색](project_dl17594_lab_signup_postcode.md) — 웹 Draft PR #5004, CodeRabbit 전체 리뷰 완료·수정 요청 0건.
 - [DL-17674 치과 피드백 알림 설정](project_dl17674_feedback_notification.md) — 사용자 단위 표시·저장 모의 확인, BE 응답과 기존 설정 이관 QA 대기.
 - DL-17727 치과 웹 신규 픽업 PR #5009와 문구 후속 #5013이 웹 1.96.0에 병합됨(후속 70d5defa8). 사용자 배포 완료 보고, Jira READY FOR QA 확인. 비용 대상 없음·혼합 로컬 모의 검증 완료, 배포 환경 QA 대기. 개인 컨텍스트 projects/dentlink-pickup-confirmation-dl-17727.md 참조.
@@ -51,6 +51,7 @@
 
 ## Feedback
 - [브레이크포인트 정리 형식](feedback_breakpoint_summary.md) — 12/10 유지 지시: FE 잔여 확인 → 작업 브랜치 커밋·푸시 → 고정 제목 요약 → 기록 원격화, PR은 사용자 결정
+- [얽힌 상호작용은 규칙 하나로](feedback_interaction_single_rule.md) — 12/11: 스크롤·탭·접기 증상별 덧댐 금지, 전체 동작을 덮는 규칙 먼저 설계
 - [시안은 디자인 참조, 정책은 웹](feedback_design_reference_logic_web.md) — 12/9: 로직·한도·규칙은 웹(없으면 치과앱) 기준, 시안과 다름은 문서 체크 후 알림
 - [새 세션 모델·추론은 현재 선택과 동일](feedback_new_session_current_model_reasoning.md) — 11/24: 매 생성 직전 메인 설정 확인·동일 적용. 고정 최고값/fallback 폐기, 확인 불가면 질문. 기존 세션 유지.
 - [알림센터 이후 STG만](feedback_notification_center_stg_only.md) — 11/20부터 웹·앱 DEV 무시, 배포·확인·보고는 STG 기준
