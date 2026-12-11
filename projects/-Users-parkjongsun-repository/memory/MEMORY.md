@@ -51,6 +51,7 @@
 
 ## Feedback
 - [브레이크포인트 정리 형식](feedback_breakpoint_summary.md) — 12/10 유지 지시: FE 잔여 확인 → 작업 브랜치 커밋·푸시 → 고정 제목 요약 → 기록 원격화, PR은 사용자 결정
+- [공통 UI는 공통 컴포넌트 그대로](feedback_shared_ui_common_component.md) — 12/11: 스크롤 위로 버튼 등 다른 화면에 있는 UI는 기존 컴포넌트·노출 규칙 사용, 화면 전용 복사·덮어쓰기 금지
 - [얽힌 상호작용은 규칙 하나로](feedback_interaction_single_rule.md) — 12/11: 스크롤·탭·접기 증상별 덧댐 금지, 전체 동작을 덮는 규칙 먼저 설계
 - [시안은 디자인 참조, 정책은 웹](feedback_design_reference_logic_web.md) — 12/9: 로직·한도·규칙은 웹(없으면 치과앱) 기준, 시안과 다름은 문서 체크 후 알림
 - [새 세션 모델·추론은 현재 선택과 동일](feedback_new_session_current_model_reasoning.md) — 11/24: 매 생성 직전 메인 설정 확인·동일 적용. 고정 최고값/fallback 폐기, 확인 불가면 질문. 기존 세션 유지.
