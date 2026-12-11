@@ -1,8 +1,14 @@
 ---
 name: 기공소 전용 주문 상세
-description: DL-17717 기공소 웹 개편과 DL-17718 기공소앱 주문 상세 네이티브 전환(feat/DL-17718 7583fc9 푸시, 현재 FE 완료, PR 미생성, 피드백 데이터는 BE 대기) — DL-17718 현재 상태 블록 참조
+description: DL-17717 기공소 웹 개편과 DL-17718 기공소앱 주문 상세 네이티브 전환(feat/DL-17718 7583fc9 푸시 + E2E·Amplitude 후속 미커밋, PR 미생성, 피드백 데이터는 BE 대기) — DL-17718 현재 상태 블록 참조
 type: project
 ---
+
+## 2026-12-11 · E2E·Amplitude 후속 DL-17876·17877·17871 (앱 완료, 웹 인계)
+
+- 사용자 기준: E2E는 주문 상세 전용이 원래 없으면 넘어가고, 주문 상세를 거치는 기존 테스트만 바뀐 화면에 맞게 수정. Amplitude는 기획이 준 것(DL-17871)만. Jira 상태는 건드리지 않고 앱 상황만 태그 없이 댓글(45587·45588·45589). 상태 이동은 웹까지 끝낸 뒤 웹 에이전트가 함.
+- 앱(feat/DL-17718, 미커밋): Detox `isvOrder`·`linktalk`의 웹뷰 확인 → `order-detail-scroll` 표시 확인. `relatedorder_toggle_click` {orderId 문자열, actionType open/close}를 연관 피드백 헤더 토글에 추가. `isNewRelatedOrder`는 피드백 API, 피드백 `pushType`은 푸시 링크 형식 확정 후. tsc 신규 0·eslint 0·Jest 180, Detox 미실행.
+- 웹 인계 정본: codex-personal-context projects/dentlink-lab-order-detail-dl-17717.md 맨 위 절(웹에도 relatedorder_toggle_click 없음, 웹 E2E는 웹에서 확인).
 
 ## DL-17717 웹 피드백 카드 완료 · 12월 10일
 
