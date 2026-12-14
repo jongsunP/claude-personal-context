@@ -1,8 +1,15 @@
 ---
 name: 기공소 전용 주문 상세
-description: DL-17717 기공소 웹 개편과 DL-17718 기공소앱 주문 상세 네이티브 전환(feat/DL-17718 fa1cfc5 푸시, PR 미생성, 피드백 데이터는 BE 대기) — DL-17718 현재 상태 블록 참조
+description: DL-17717 기공소 웹 개편과 DL-17718 기공소앱 주문 상세 네이티브 전환(feat/DL-17718 2ab153e 푸시, PR #67 → release/v1.1.1 리뷰 대기, 피드백 데이터는 BE 대기) — DL-17718 현재 상태 블록 참조
 type: project
 ---
+
+## 2026-12-14 · PR #67 생성(release/v1.1.1)
+
+- 사용자 지시로 `feat/DL-17718` `2ab153e` → `release/v1.1.1` [PR #67](https://github.com/Innvoaid/dentlink-lab-app/pull/67)을 열었다. main은 이미 포함, 릴리즈 3건(#64~#66)과 충돌 없음, 네이티브 변경 없음(CodePush 대상).
+- 본문은 웹 저장소 `.claude/skills/pr-create` 템플릿을 썼다. 앱 저장소와 `~/.claude`에는 이 스킬이 없다.
+- Jira DL-17718 댓글 45637에 PR과 검증 범위를 남겼고, 피드백 API가 남아 진행 중을 유지했다.
+- 12/14 변경분 기기 확인은 사용자가 다른 곳에서 하기로 했다. 리뷰 대응·머지·CodePush는 지시 대기. 재개 정보는 개인 컨텍스트 체크포인트 맨 위.
 
 ## 2026-12-14 · 배송 일정 시안 변경 반영(2ab153e 푸시)
 
