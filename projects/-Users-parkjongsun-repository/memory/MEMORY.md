@@ -1,4 +1,4 @@
-- [12/28 STG E2E 실패 원인](project_stg_e2e_fail_20261228.md) — STG 카테고리 이름 변경(Restorations→Crown & Bridge 등), FE 회귀 아님. E2E 수정·재실행 승인 대기
+- [12/28 STG E2E 실패 원인](project_stg_e2e_fail_20261228.md) — STG 카테고리 이름 변경, FE 회귀 아님. E2E 수정 STG 30/30·DEV 34/34 통과, 미커밋·PR 대상 결정 대기
 - [DL-18097 기공소 웹 리메이크 배송 정보](project_dl18097_remake_shipping.md) — 웹 DL-18097·앱 DL-18099 디자인 진행 중·제작 대기 중 등록된 출고 예정일 유지. 로컬 수정, 검증 완료. 미커밋.
 - [DL-18051 치과앱 Case Preference 소개 화면](project_dl18052_case_preference.md) — DL-18052 개발 마감. 스테이징 양 OS 직접 진입 정상, PM이 QA 상태 관리. 상용 미확인, 전용 로컬 작업본 정리 완료.
 - [DL-18036 치과 알림 설정 멤버 병원명](project_dl18044_notification_member.md) — 웹 DL-18044·앱 DL-18045 작업 이력.
