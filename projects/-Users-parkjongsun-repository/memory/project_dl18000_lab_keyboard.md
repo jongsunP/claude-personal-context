@@ -25,3 +25,7 @@ type: project
 - 재현됨: 검색창 포커스 상태로 항목 탭 → 키보드가 남은 채 상세·채팅 이동, 헤더 뒤로 복귀 후에도 키보드가 남고 검색창은 포커스 없음(입력 안 됨). IME 대상은 `MainActivity`의 전체 화면 감싸개 `MillingMaterialReaderInputView`.
 - 정상: 검색 제출·스크롤·상단 탭 전환·필터 열기·시트 X 닫기.
 - DEV 주문 1000000151 치과 의사 시트 오탭 있음, 저장은 안 된 것으로 판단(서버 미조회).
+
+## 12/28 구현 (미커밋)
+- `RootNavigator.handleStateChange`에서 가장 안쪽 route key가 바뀌면 `KeyboardController.dismiss()`. `Keyboard.dismiss()`는 닫히는 화면(채팅→뒤로)에서 안 내려가 교체.
+- 시트 닫힘 처리는 원본에서도 내려가 불필요 → 되돌림. Jira 진행 중. Android 에뮬 검증 완료, iOS 미확인. 커밋·PR 대기.
