@@ -20,3 +20,8 @@ type: project
   - 당시 기공소 `src/features/orderList/components/OrderFilterBottomSheet.tsx`의 `syncAndPresent`에는 DL-17686의 `Keyboard.dismiss()`가 있었다. 당시 모의 자료는 `~/.codex/visualizations/2026/12/14/01a272c6-d15c-7913-9406-bf76d60c7c51/DL-18000/{lab,office}`에 남겼다.
 - **재개 지시 후** 사용자 최신 댓글과 기공소앱 현행 코드를 대조하고 두 목록에서 필터를 여는 순간과 필터 안에서 입력 후 포커스가 빠지는 순간을 구분해 확인한다. 공용 입력까지 살펴볼 필요가 있는지 판단하고 입력 간 이동·여러 줄 입력 동작을 보존한다.
 - **범위.** 치과앱은 별도 범위 확정 전 제외한다. 주문 상세의 기기 승인·작업 폴더·QA PR을 이어 쓰지 않는다. 준비 승인 시 기공소앱 작업 예정 경로는 `/Users/parkjongsun/Repository/worktrees/dentlink-lab-app-dl-18000`이다.
+
+## 12/28 에뮬레이터 재현 결과
+- 재현됨: 검색창 포커스 상태로 항목 탭 → 키보드가 남은 채 상세·채팅 이동, 헤더 뒤로 복귀 후에도 키보드가 남고 검색창은 포커스 없음(입력 안 됨). IME 대상은 `MainActivity`의 전체 화면 감싸개 `MillingMaterialReaderInputView`.
+- 정상: 검색 제출·스크롤·상단 탭 전환·필터 열기·시트 X 닫기.
+- DEV 주문 1000000151 치과 의사 시트 오탭 있음, 저장은 안 된 것으로 판단(서버 미조회).
