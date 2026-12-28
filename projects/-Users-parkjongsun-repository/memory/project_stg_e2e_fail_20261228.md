@@ -1,0 +1,12 @@
+---
+name: project-stg-e2e-fail-20261228
+description: 12/28 STG E2E 실패 5건 원인 — STG 카테고리 이름 변경, FE 회귀 아님. 수정·재실행 승인 대기
+metadata:
+  type: project
+---
+
+2026-12-28 stage `02be42530`(v1.98.0) 자동 E2E 실패 5·미실행 20(run 52256695799)은 STG 카탈로그 카테고리 이름 변경 때문이다. id 1203 Restorations→Crown & Bridge, 1204 Cosmetic Solutions→Veneers. DEV는 옛 이름 그대로. 미실행 20건은 serial 후속.
+
+**Why:** FE는 API 이름을 그대로 쓰고, E2E가 이름으로 카테고리를 고른다(crown.ts의 "Restoration" 부분 일치가 Implant Restorations를 누름).
+
+**How to apply:** 수정은 `e2e/clinic/steps/order/order-cases/crown.ts`·`veneer.ts`·`steps/feedback/create-feedback-order.ts`의 카테고리 이름을 환경 차이 대응 + 정확 일치로. 브랜치·수정·STG/DEV 순차 재실행은 사용자 승인 후. 정본 codex-personal-context projects/dentlink-client-e2e.md.
