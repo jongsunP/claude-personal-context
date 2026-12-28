@@ -14,6 +14,7 @@ PR 생성 요청 시 반드시 `/pr-create` 스킬을 호출하고, 스킬 내 `
 **Why:** 팀 PR 컨벤션(Description / Issue / Changes / Task List / References / To Reviewers 섹션)이 스킬 템플릿에 정의되어 있으며, 사용자가 이 형식을 일관되게 유지하길 원함.
 
 **How to apply:**
+- 릴리즈 브랜치 대상 PR은 기본적으로 일반 PR(Ready for review)로 연다. 사용자가 명시적으로 요청한 경우에만 Draft로 연다. (2026-12-10)
 - "PR 만들어줘", "PR 생성해줘", "PR 올려줘" 등 PR 생성 관련 요청 → 반드시 `Skill({ skill: "pr-create" })` 호출
 - 스킬이 로드된 후 템플릿 기반으로 초안을 작성하고 사용자 확인 후 생성
 - 타겟 브랜치는 사용자가 명시한 경우 그대로 사용, 없으면 배포 예정 `release/vX.Y.Z`(live로 존재·버전 확인, 불명확하면 질문). `master` 직접 대상 아님 — 2026-10 Codex 지침 기준 ([[codex-guidelines-adopted]])

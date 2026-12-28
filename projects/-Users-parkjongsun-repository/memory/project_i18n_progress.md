@@ -8,6 +8,18 @@ metadata:
   modified: 2026-07-27T02:19:35.980Z
 ---
 
+## 2026-12-18 · DL-18035 기공소 웹 개별 배송 라벨 안내 누락
+
+- [슬랙 제보](https://innovaidhq.slack.com/archives/C04T5SU6A2U/p1797574384964759)와 중복되는 카드가 없어 DL-17321 아래 Frankie 담당 [DL-18035](https://innovaid.atlassian.net/browse/DL-18035)를 생성했다. #5095의 일괄 출고 개편에서 개별 팝업도 쓰는 `shipping:policy.description`이 빠졌다. 한·영 모두 MISSING 재현 후 master 문구를 복원했다. 건수가 포함되는 일괄 출고 문구와 요청 로직은 유지했다.
+- 사용자 요청으로 같은 유형도 점검했다. 기공소에서 쓰는 비밀번호·드롭다운 아이콘 접근성 번역을 추가하고 설비 수량은 영문에서 빈 단위를 조회하지 않도록 했다. 치과 전용 분기, 공용 라이브러리, 앱은 변경하지 않았다.
+- `dentlink-client`의 `feat/DL-18035`는 QA 대상 `release/v1.97.0@b76f3a5d5`에서 분기했다. `ee011b4d7` 커밋·푸시, [#5110](https://github.com/Innvoaid/dentlink-client/pull/5110). 개별 팝업 한·영 안내와 1회 제출 회귀 테스트 추가. 배송·설비 Jest 14개 묶음 148건 통과, 보조 렌더링 검사로 아이콘·수량을 확인했다. 누락된 로컬 jszip은 잠금 파일 기준으로 복구했다. 세 서비스 타입과 push 검사 통과(기존 lint 경고), E2E 정적 검토 NO_IMPACT. 실서버에서 배송을 생성하지 않았다.
+- #5110은 동료 승인과 CodeRabbit 검사 후 관리자 강제 병합 없이 release/v1.97.0에 스쿼시 병합(2ee291c16)했다. 이전 배포 6건 성공 및 동시 배포 없음 확인. 첫 요청에서는 STG만 배포했다. 기존 stage 0caeda15a를 refs/recovery/stage-before-v1.97.0-dl18035-20261218로 보존하고 원격 stage 삭제 후 최신 master d77c0b80d에서 재생성했다.
+- [#5112](https://github.com/Innvoaid/dentlink-client/pull/5112) 일반 병합으로 stage e63bf6d50에 반영했다. 릴리즈와 트리 일치, 직전 STG 대비 기공소 웹 6개 파일만 변경. 해당 SHA의 STG 배포 3건 성공 확인 [기공소 50262254000](https://github.com/Innvoaid/dentlink-client/actions/runs/50262254000)·[치과 50262254019](https://github.com/Innvoaid/dentlink-client/actions/runs/50262254019)·[어드민 50262253990](https://github.com/Innvoaid/dentlink-client/actions/runs/50262253990). 기존 치과 ISV E2E 영향은 이전과 동일하다. Jira 기록 45882 유지.
+- 사용자가 정상 확인과 상태 변경을 알린 시점에 완료된 Frankie 담당 건은 메인 세션에서 직접 처리한 DL-18035다. 사용자가 언급한 [DL-18003](https://innovaid.atlassian.net/browse/DL-18003)은 Tom 담당 일괄 출고 팝업 디자인 변경([#5095](https://github.com/Innvoaid/dentlink-client/pull/5095))으로 별개이며 두 변경 모두 stage에 포함됐다. Jira는 변경하지 않았다.
+- STG 로그인 화면에서 비밀번호 표시·숨기기 문구를 확인했다. 배송 화면은 재로그인이 필요해 팝업을 직접 재검증하지 않았다.
+- 사용자 추가 요청으로 DEV에도 같은 릴리즈를 배포했다. 기존 develop a8fe3d32a의 단독 변경이 없음을 확인하고 refs/recovery/develop-before-v1.97.0-dl18035-20261218로 보존했다. 원격 develop을 삭제하고 master d77c0b80d에서 재생성한 뒤 [#5113](https://github.com/Innvoaid/dentlink-client/pull/5113) 일반 병합으로 develop 0e47f3ce4에 반영했다. 릴리즈 2ee291c16 및 확인한 STG와 트리 일치. DEV 배포 대기열 등록 확인 [기공소 50271485333](https://github.com/Innvoaid/dentlink-client/actions/runs/50271485333)·[치과 50271485283](https://github.com/Innvoaid/dentlink-client/actions/runs/50271485283)·[어드민 50271485249](https://github.com/Innvoaid/dentlink-client/actions/runs/50271485249). DEV 최종 결과는 추적하지 않았다.
+- 사용자가 직접 정상 동작을 확인했고, 메인 세션의 DL-18035는 완료로 마감했다. Jira 완료 유지. 원본 checkout은 clean master, 제품 브랜치는 월요일 상용 배포 전까지 보존한다. 상용과 앱 배포는 이번 작업에 포함되지 않았다.
+
 ## 작업 위치
 
 - 워크트리: `~/Repository/dentlink-client-i18n`

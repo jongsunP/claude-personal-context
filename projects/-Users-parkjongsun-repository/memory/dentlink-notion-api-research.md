@@ -1,4 +1,99 @@
-# DL-17765 관리자 VOC 등록
+# 관리자 VOC 등록 DL-17765 · 수정 DL-17896
+
+## 2026-12-17 DL-17999 로딩·안내 후속 · 릴리즈 병합, 개발·스테이징 배포 및 Jira 완료
+
+- 18시 25분(KST) [PR #5098](https://github.com/Innvoaid/dentlink-client/pull/5098)이 `feat/DL-17999@34702b355`에서 `release/v1.97.0`으로 병합됐다. 병합 커밋 `754ed5bbd`가 확인 시점의 원격 릴리즈 `92a8d8a16`에 포함됐고, 관리자 변경 파일 6개가 병합 시점과 릴리즈 최신본 모두 마지막 리뷰 수정본과 일치했다.
+- CodeRabbit은 최종 커밋까지 검토했고 미해결 스레드 0건이다. [DL-17999](https://innovaid.atlassian.net/browse/DL-17999)는 조회 시 이미 **완료**였다. Jira는 변경하지 않았다.
+- 사용자가 #5098 후속 변경을 개발과 스테이징에 모두 배포했다고 확인했다. 배포 이력과 두 환경의 동작은 별도로 검증하지 않았다. 기존 워크트리는 깨끗하고 브랜치를 보존했다. 예약 점검 없이 새 요청까지 대기한다.
+
+### 구현 및 검증 이력
+
+- [PR #5098](https://github.com/Innvoaid/dentlink-client/pull/5098) CodeRabbit 후속으로 `34702b355`를 푸시했다. 기존 피드백과 주문 상세·문항 조회를 다시 시도할 때 안내가 사라지는 현상을 재현하고 두 컴포넌트에서 조회 중 안내를 우선했다. 세미콜론 제거는 저장소 `.prettierrc` 5행과 충돌해 유지했다. 두 스레드 모두 답글 후 해결했다.
+- 실제 조회 훅과 로컬 모의 API로 단독·동시 실패, 실패한 요청만 재시도, 버튼 복구, 성공 및 본인 중복 등록 차단을 확인했다. 타입, 변경 파일 린트·서식, DLOS, 공유 테스트 333건, 푸시 훅 통과. E2E 가드 NO_IMPACT. 실제 서버·E2E 미실행. 사람 승인은 리뷰 수정 전 `73254446d` 기준이었다.
+- [댓글 45843](https://innovaid.atlassian.net/browse/DL-17999?focusedCommentId=45843)에서 첫 조회 로딩과 비슷한 표시도 함께 처리하도록 요청했다. 관리자 VOC의 안내 위치를 바꿀 때 등록·수정 화면의 초기 로딩, 지연·완료·실패, 중복·제한, 재시도 중과 결과까지 같은 기준으로 확인한다.
+- 기존 워크트리 `/Users/parkjongsun/Repository/worktrees/dentlink-client-dl-17765/dentlink-client`에서 `origin/release/v1.97.0@eb1ee463b` 기준으로 `feat/DL-17999` 생성. [PR #5098](https://github.com/Innvoaid/dentlink-client/pull/5098)은 `release/v1.97.0` 대상 일반 PR이며 생성 시 HEAD `73254446d`, 커밋 2개, 관리자 파일 6개, 생성 직후 충돌 없음. 이전 #5092 배포에는 이 후속 변경이 포함되지 않았다.
+- `553a805e7`에서 DLOS 기반 FeedbackFormLoading과 FeedbackFormNotice로 양쪽 첫 로딩과 노션·회원·주문·문항·첨부 안내를 통일했다. 중복 등록과 확인 실패 안내는 주문 검색 카드의 기존 피드백 표 위로 옮겼다. 목록·상세 패널은 이미 해당 영역에 표시된다. `73254446d`에서 추가 주문 재조회 중 오류와 버튼이 남는 현상을 수정했다. API·권한·저장 조건은 유지했다.
+- 실제 등록·수정 컴포넌트와 DLOS에 로컬 모의 응답을 연결해 첫 로딩, 5초 지연 뒤 입력과 요약 추가, 조회 실패, 중복, 회원·문항·기존 피드백 재시도, 첨부 제한과 삭제, 다음 주문 재시도 중 안내·재실패·성공 후 선택을 확인했다. 레이아웃·표·파일 항목 등 일부는 대체했다. 실제 서버 연동·파일 전송·E2E는 미실행. 타입·변경 파일 린트·서식·DLOS·푸시 훅 통과, 전체 린트 경고만 있음. E2E 영향 가드 NO_IMPACT. 임시 서버와 검증 탭 종료.
+- DL-17290 하위 본인 담당 DL-17999만 [기록 댓글 45845](https://innovaid.atlassian.net/browse/DL-17999?focusedCommentId=45845)과 당시 **Ready for Deploy** 전환을 확인했다.
+
+## 2026-12-17 관리자 VOC 후속 QA · 릴리즈 병합과 배포 완료
+
+- [PR #5092](https://github.com/Innvoaid/dentlink-client/pull/5092)는 16시 43분(KST)에 `feat/DL-17998@bd9da5e1f`에서 `release/v1.97.0`으로 병합됐다. GitHub와 원격 릴리즈에서 병합 커밋 `ceac2d2be`를 확인했고 관리자 변경 파일 6개가 PR과 일치한다. 배포 완료는 사용자가 확인했다. 배포 환경에서 별도 재검증은 하지 않았다.
+- 16시 51분(KST) DL-17290 하위 본인 담당 DL-17952·17998·17999만 Ready for Deploy에서 **READY FOR QA**로 옮기고 재조회했다. 기존 기록 댓글은 유지했다. DL-17953·17954는 이미 완료다. QA 결과 대기 중이며 별도 예약은 없다.
+- 기존 워크트리 `/Users/parkjongsun/Repository/worktrees/dentlink-client-dl-17765/dentlink-client`의 `feat/DL-17998`은 `9a0f6731d`에서 시작했다. 작업 트리가 깨끗하며 새 요청이 오면 이 경로와 최신 릴리즈부터 확인한다.
+- [DL-17998](https://innovaid.atlassian.net/browse/DL-17998?focusedCommentId=45825) · `15396d86d`. VOC 등록과 수정에서 DLOS 첨부 목록의 파일명이나 썸네일을 누르면 주문 상세와 같은 이미지 뷰어가 열린다. 노션 원본 읽기와 업로드를 분리해 주문 선택 전에도 미리 볼 수 있다. 등록 문항이 첨부를 지원해야 새 업로드를 시작한다. 뷰어의 지원 형식은 주문 상세와 동일하며 그 외에는 기존 이미지 썸네일과 저장 파일 링크를 유지한다.
+- [DL-17952 재요청](https://innovaid.atlassian.net/browse/DL-17952?focusedCommentId=45814) · `9929c8ef7`. 신·구 주문 상세에서 등록 클릭 시 voc-targets를 먼저 조회하고, 대상이 아니거나 조회 실패 시 안내 후 상세에 머문다. 첫 20건 밖일 수 있으면 등록 문항으로 확인한다. 폼에서 같은 조회 결과를 재사용한다. 회원 상세 경로는 그대로다. [FE 기록](https://innovaid.atlassian.net/browse/DL-17952?focusedCommentId=45824).
+- [DL-17999](https://innovaid.atlassian.net/browse/DL-17999?focusedCommentId=45826) · `bd9da5e1f`. 노션 조회 경고가 VOC 등록 폼 바깥에서 여백 없이 보였다. 입력란 아래로 옮기고 주문 상세의 DLOS 주황색 안내 스타일과 한글 단어 줄바꿈을 적용했다. 지연·완료 안내도 같은 위치에 표시한다. 별도 API 변경은 없다.
+- 로컬 모의 컴포넌트 검사 20건과 세 서비스 타입, 린트(기존 경고), DLOS 가드, 공유 패키지 테스트 298건과 커버리지 검사를 통과했다. 노션 안내는 로컬 브라우저의 모의 응답으로 기본 화면과 375px 너비, 빈 폼, 재조회 취소·성공, 지연 시 입력 유지까지 확인했다. E2E 영향은 NO_IMPACT이며 실서버 E2E는 실행하지 않았다.
+- 병합 직전 최신 커밋에 사람 승인과 CodeRabbit 검토 완료, guard 성공, 미해결 스레드 0건을 확인했다. 당시 릴리즈 `c7fb74e46`과 가상 병합 시 충돌 없이 관리자 타입 검사도 통과했다.
+- 16시 일회 점검 후 예약을 삭제했다. 16시 25분 Jira 알림함의 직접·관찰 중 탭과 상위 및 하위 카드 댓글을 대조했고 추가 관리자 요청이 없었다. DL-17978은 기공소 웹·앱 소관이다.
+
+## 2026-12-16 관리자 QA 마감
+
+- [일반 PR #5085](https://github.com/Innvoaid/dentlink-client/pull/5085) · `feat/DL-17952@4d667ff0a` → `release/v1.97.0@0bf009fe9`. 생성 기록과 부모 커밋 모두 당시 최신 릴리즈와 일치한다. 제품 커밋 1건, admin/ 10파일만 포함했고 로컬·원격·PR의 최신 커밋이 같다. 워크트리 깨끗함.
+- 관리자 모의 컴포넌트 검사 16건 재통과. 커밋·푸시 훅의 세 서비스 타입, ESLint(기존 경고 있음), DLOS 가드와 공유 패키지 커버리지 검사 통과. E2E 영향 판정은 NO_IMPACT. 실서버 E2E 및 스테이징 검증은 하지 않았다.
+- [DL-17952](https://innovaid.atlassian.net/browse/DL-17952?focusedCommentId=45720) · [DL-17953](https://innovaid.atlassian.net/browse/DL-17953?focusedCommentId=45722) · [DL-17954](https://innovaid.atlassian.net/browse/DL-17954?focusedCommentId=45721)는 모두 Ready for Deploy에서 READY FOR QA로 전환했고 Jira 응답으로 확인했다. 18시 40분 회차까지 DL-17290 하위 본인 담당 관리자 웹 QA와 Jira 알림에 추가로 처리할 요청은 없었다. 사용자 요청으로 19시 회차 전에 예약을 삭제했다.
+- [CodeRabbit 검토 결과](https://github.com/Innvoaid/dentlink-client/pull/5085#issuecomment-7759816678)는 최신 커밋 `4d667ff0a`까지 Review completed, 수정 요청과 미해결 스레드 모두 0건이다. 저장소 공통 `.coderabbit.yml`에서 `reviews.guidelines`를 인식하지 못한다는 경고가 있었다. 이 PR에서 설정을 변경하지 않았다.
+- GitHub에서 #5085가 12월 16일 18시 48분(KST)에 `release/v1.97.0`으로 병합된 것을 확인했다(`728e3ba72`). 사용자가 배포 완료를 알렸다. 자동 추적은 종료했고 추가 QA 요청이 오면 기존 워크트리에서 이어간다.
+
+## 2026-12-16 관리자 QA 세 건 구현 이력
+
+- DL-17290 하위 본인 담당 중 이 대화의 범위는 웹 모노레포 `dentlink-client/admin/`이다. 관리자 안의 주문 상세와 회원 상세를 포함한다. 앱 DL-17955, 기공소·치과 웹과 부모 카드는 건드리지 않았다.
+- 기존 워크트리 `/Users/parkjongsun/Repository/worktrees/dentlink-client-dl-17765/dentlink-client`에서 `origin/release/v1.97.0@0bf009fe9` 기준 `feat/DL-17952`로 작업했다. 공용 등록·수정 버튼을 `admin/src/components/Feedback/FeedbackActions.tsx`로 분리했다.
+- [DL-17952](https://innovaid.atlassian.net/browse/DL-17952?focusedCommentId=45716) 관리자 주문 상세 양쪽 화면의 오피스 피드백 제목에 DLOS 보조 버튼(xs)으로 피드백 등록을 연결했다. 기존과 같은 탭에서 주문과 담당의를 채운다. 첫 20건 밖의 주문은 상세와 등록 문항으로 확인한다. 본인 작성 시 등록을 막고 기존 글을 수정한다. 응답에 이전 피드백이 없으면 주문과 로그인 사용자로 확인한다.
+- [DL-17953](https://innovaid.atlassian.net/browse/DL-17953?focusedCommentId=45717) 회원 상세 Feedback에서 회원 ID를 전달한다. DEV와 STG Admin 명세상 voc-targets는 주문번호나 3글자 이상 이름만 지원한다. 회원 이름으로 검색해 모든 페이지에서 담당의 userId 일치만 노출하고 직접 선택한다. 첫 결과가 동명이인뿐이면 화면에 보이는 동안 다음 페이지를 확인한다. 이름이 짧으면 주문번호 조회를 안내한다. 전 회원 자동 조회에는 회원 ID 필터가 있으면 좋다.
+- [DL-17954](https://innovaid.atlassian.net/browse/DL-17954?focusedCommentId=45718) 관리자 본인 글에서만 보기 옆 수정이 보인다. 목록과 공용 수정 버튼, ORDER 권한, DLOS tertiary xs를 사용한다. 세 건 댓글과 Ready for Deploy 전환 성공을 확인했다.
+- 최신 Studio PRD의 관리자 QA와 Jira 첨부를 대조했다. React Testing Library·jsdom 임시 컴포넌트 검사 16건(모의 응답), Admin 타입, DLOS 가드 59/59, diff 검사 통과. ESLint는 이전 주문 상세 원래의 isDevOrStg 미사용 경고 1건뿐이다. 실제 브라우저 시각 확인, 실서버 등록·수정과 스테이징 재검증은 하지 않았다.
+
+## 2026-12-14 등록·수정 릴리즈 반영 및 사용자 배포 완료 공유
+
+- [DL-17896 PR #5057](https://github.com/Innvoaid/dentlink-client/pull/5057)은 12월 14일 18시 34분(KST)에 `release/v1.97.0`으로 병합됐다. 병합 커밋 `e460fd9f3`이 원격 릴리즈에 포함되어 있고 변경 파일이 작업 브랜치 최종본과 일치한다. 앞선 등록 [PR #5052](https://github.com/Innvoaid/dentlink-client/pull/5052)도 같은 릴리즈에 포함됐다.
+- 사용자가 배포 완료를 알렸다. 환경은 별도로 지정하지 않았으며 배포 워크플로와 배포 후 실사용 동작은 별도 검증하지 않았다.
+- 기존 등록 워크트리에서 `feat/DL-17896@cd4e458ce`를 유지했고 미커밋 변경은 없다. 진행 중인 작업 없이 대기한다. 후속 요청이 오면 해당 환경과 증상을 기준으로 이 대화에서 이어간다.
+
+## 2026-12-14 관리자 본인 VOC 수정 릴리즈 PR
+
+- [일반 PR #5057](https://github.com/Innvoaid/dentlink-client/pull/5057) · `feat/DL-17896@cd4e458ce` → `release/v1.97.0@e142f008a`. 관리자 VOC 수정 API와 어드민 전용 수기 타입은 `995f56611`, 수정 화면과 작성 경로 표시는 `cd4e458ce`에 반영했다. 관리자 API 타입은 릴리즈의 admin/AGENTS.md 규칙에 맞춰 DEV 명세 기반으로 분리했다.
+- 로컬·원격·PR 최신 커밋 일치, 작업 트리 깨끗함, 생성 시점 충돌 없음. [DL-17896 PR 기록](https://innovaid.atlassian.net/browse/DL-17896?focusedCommentId=45654) · Ready for Deploy 유지.
+- 일반·StrictMode 각 25개 모의 시나리오, 웹 3종 타입·린트, DLOS 검사 및 가드 테스트 9개, 공용 테스트 275개와 푸시 훅 통과. 기존 린트 경고 있음. 기존 치과 주문 피드백과 어드민 결제 흐름은 영향 없음으로 E2E 가드 통과. 실제 E2E, DEV 저장 및 브라우저 QA는 진행 전.
+
+## 2026-12-14 관리자 본인 VOC 수정 로컬 개발 완료
+
+- [DL-17896](https://innovaid.atlassian.net/browse/DL-17896)는 등록과 같은 대화와 기존 워크트리 `/Users/parkjongsun/Repository/worktrees/dentlink-client-dl-17765/dentlink-client`에서 이어간다. 사용자 지정 기준 `origin/release/v1.97.0@e142f008a`에서 `feat/DL-17896`을 만들었다. 등록 브랜치와 머지된 #5052는 유지한다.
+- DEV Admin Swagger의 `PUT /admin/orders/{orderId}/feedback`은 로그인한 관리자 본인의 답변 전체를 교체한다. `/feedbacks`에서 주문 조회·수정 권한, 작성 경로 ADMIN과 작성자 유저 ID 일치를 확인한다. `/feedbacks/{orderId}/edit`는 로그인 ID로 다시 조회하고 응답의 작성자와 주문을 확인한다. 주문과 작성 당시 문항은 고정한다.
+- 등록 폼과 저장 처리를 공용으로 사용한다. 유지한 기존 파일 ID와 새 업로드 ID를 함께 저장한다. 취소 시 기존 파일은 건드리지 않는다. 재연결 시 자동 조회 실패로 입력이 사라지는 경우를 재현하고 수정 화면에서 방지했다.
+- 어드민 피드백 목록의 작성자와 Rating 사이에 작성 경로를 추가했다. 목록과 어드민 공용 상세 패널 제목 옆에 reviewerServiceType에 따른 DLOS 배지를 표시한다. 관리자는 보라색, 치과는 파란색이며 추가 요청은 없다. DL-17896 설명에 반영했다.
+- 추가 요청으로 어드민에만 작성 경로 표시를 통일했다. 피드백 목록·주문 상세 이력·VOC 등록의 기존 피드백은 작성자와 Rating 사이에 같은 열을 사용한다. CRM 카드와 VOC 수정 주문 요약은 작성일 옆, 상세 패널은 제목 옆에 한 번만 표시한다. 값이 없으면 표는 하이픈, 카드와 패널은 배지를 생략한다.
+- Admin 타입 검사, 변경 파일 ESLint, DLOS 가드, 일반·StrictMode 각 25개 모의 시나리오 통과. [Jira 작업 결과](https://innovaid.atlassian.net/browse/DL-17896?focusedCommentId=45650)를 남기고 Ready for Deploy로 변경했다.
+
+
+## 2026-12-14 릴리즈 머지 완료 확인
+
+- [PR #5052](https://github.com/Innvoaid/dentlink-client/pull/5052)는 12월 10일 18시 58분(KST)에 `release/v1.97.0`으로 머지됐다. 머지 커밋은 `82b24556f`다.
+- 사용자가 배포를 준비하며 머지 여부를 확인했다. 이 작업은 후속 요청까지 대기한다.
+
+## 2026-12-10 릴리즈 인계 · 사용자 머지 및 배포 대기
+
+- [릴리즈 PR #5052](https://github.com/Innvoaid/dentlink-client/pull/5052)는 `feat/DL-17765`의 `4d72d94fa`에서 `release/v1.97.0`으로 열려 있다. 최신 커밋의 CodeRabbit 재리뷰 완료, 미해결 스레드 0건, GitHub 검사 성공. GitHub의 필수 리뷰 승인은 대기 중이다.
+- Admin 로컬은 로컬 환경변수를 사용한다. DEV·STG·운영 배포 워크플로는 기존 저장소 Secret `NOTION_API_TOKEN`을 서버에 전달한다. 같은 토큰을 사용하면 환경별 추가 등록은 필요 없다. STG·운영 실조회는 각 환경 배포 후 확인할 수 있다.
+- 머지와 배포는 사용자가 직접 진행한다. 이 작업 채팅은 후속 요청까지 대기한다.
+
+## 2026-12-10 릴리즈 재리뷰 · 주문 전환 시 첨부 유지
+
+- [릴리즈 PR #5052](https://github.com/Innvoaid/dentlink-client/pull/5052)에 `4d72d94fa`를 푸시했다. 주문 문항 응답 전 신규 첨부는 업로드 대기로 표시하고, 기존 전송과 업로드 ID는 보존한다. 첨부 미지원이 확정되면 전송을 취소하고 임시 파일을 정리한다.
+- 모의 API와 실제 폼으로 주문 변경 시 발생하던 추가 업로드를 재현했다. 수정 후 일반 모드와 StrictMode에서 불필요한 업로드·삭제 0회, 파일 ID 재사용, 실패 후 수동 재시도, 늦게 완료한 파일의 1회 정리, 등록을 확인했다. 타입·린트·DLOS·푸시 훅 통과. E2E는 기존 사용자 요청으로 생략했다.
+- [새 리뷰 스레드](https://github.com/Innvoaid/dentlink-client/pull/5052#discussion_r4869319338)에 검증 결과를 답하고 리졸브했다. 확인 시 미해결 0건, 최신 커밋 CI 진행 중, 릴리즈 병합 대기.
+
+## 2026-12-10 릴리즈 PR CodeRabbit 조치
+
+- [릴리즈 PR #5052](https://github.com/Innvoaid/dentlink-client/pull/5052)의 `feat/DL-17765`에 `f87b5d561`까지 푸시했다. STG·운영 Admin 워크플로에 기존 저장소 Secret 이름을 연결했다. FILE 문항을 지원하지 않는 주문은 첨부가 남아 있으면 등록을 막고 삭제 또는 주문 변경을 안내한다.
+- 스킴 없는 노션 링크 처리, 직접 다운로드와 릴레이의 바이너리 이미지 시그니처 확인, 본문 전체 조회의 50초·100회 상한을 추가했다. 429에서 병렬 호출·자동 재시도는 하지 않는다. 기존 공통 4xx 토스트를 검증하고, 고정 데이터베이스 제한 대신 노션 연결의 업무 페이지 공유 범위를 예시에 명시했다.
+- 모의 API·실제 폼을 이용해 첨부 보존·삭제·지원 주문 전환·정상 제출·409 단일 토스트, 링크 파싱, 양쪽 이미지 경로와 분할 스트림, 순회 한도·권한·오류를 검증했다. 타입·린트·푸시 훅 통과, 기존 사용자 지시로 E2E는 생략했다. 스레드 6건을 모두 리졸브했고 [보충 의견 답변](https://github.com/Innvoaid/dentlink-client/pull/5052#issuecomment-7579252866)을 남겼다. 확인 시 원격 검사 진행 중, 이번 변경은 릴리즈 PR 병합 대기다.
+
+## 2026-12-10 1.97.0 릴리즈 PR
+
+- [릴리즈 PR #5052](https://github.com/Innvoaid/dentlink-client/pull/5052)을 기존 `feat/DL-17765`의 `975474f6b`에서 `release/v1.97.0`으로 열었다. 원본 비교 PR #5030은 닫혔고 DEV PR #5047은 병합됐다.
+- 충돌 없이 병합 가능하고 Admin 타입 및 릴리즈 기준 공용 패키지 버전 검사가 통과했다. 사용자 요청으로 E2E 가드는 생략했다. [Jira 기록](https://innovaid.atlassian.net/browse/DL-17765?focusedCommentId=45557). 사용자가 #5052를 일반 PR로 전환하고 제목을 수정했다고 알려왔다. 다음 단계는 릴리즈 PR 병합이다.
 
 ## 2026-12-08 VOC 최종 수정 DEV PR 준비
 

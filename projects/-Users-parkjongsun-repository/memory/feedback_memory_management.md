@@ -20,3 +20,7 @@ metadata:
 - 사용자가 같은 설명을 두 번 하지 않도록. "지난번에도 말했는데"가 없도록
 - **브랜치명·PR번호·커밋 해시 등 일시적 상태는 Claude 메모리에 저장하지 않는다.** `git branch`, `gh pr list` 로 확인 가능한 것은 메모리 대상이 아님
 - 프로젝트 진행 체크포인트(SHA·PR·QA·다음 시작점)는 codex-personal-context `projects/<project>.md`에 기존 형식으로 남긴다. Claude 메모리는 규칙·선호·정본 위치만 ([[codex-guidelines-adopted]])
+
+## 2026-12-11 · 재사용할 지침
+
+사용자가 준 의견과 함께 문제를 해결하며 확인한 재사용 가능한 기준은 별도 요청 없이 지침화한다. 적용 상황·결정·이유·다음 검증 방법을 기존 정본에 합친다. 기준이나 적용 범위가 애매하면 먼저 사용자에게 묻는다. 특정 화면에서 확정한 정책은 해당 범위에만 남긴다. 정본은 codex-personal-context/SESSION_WORKFLOW.md의 Rule Application Model이다.
