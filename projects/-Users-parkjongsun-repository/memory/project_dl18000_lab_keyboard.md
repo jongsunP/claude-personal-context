@@ -28,4 +28,4 @@ type: project
 
 ## 12/28 구현 (커밋 14848a1d, origin/feat/DL-18001 push 완료)
 - `RootNavigator.handleStateChange`에서 가장 안쪽 route key가 바뀌면 `KeyboardController.dismiss()`. `Keyboard.dismiss()`는 닫히는 화면(채팅→뒤로)에서 안 내려가 교체.
-- 시트 닫힘 처리는 원본에서도 내려가 불필요 → 되돌림. Jira 진행 중. Android 에뮬 검증 완료, iOS 미확인. PR 대기.
+- 시트 닫힘 처리는 원본에서도 내려가 불필요 → 되돌림. Jira 진행 중. Android 에뮬 검증 완료, iOS 미확인. PR #100(→ release/v1.1.2) 리뷰 대기, Jira 댓글 45992.

@@ -14,7 +14,7 @@
 
 - [DL-17636 E2E 실행·알림 조사](project_dl17636_e2e_workflow_audit.md) — 별도 세션·web worktree 준비 위임, DEV/STG/PR 트리거와 Slack 정책 읽기 전용 조사.
 # Memory Index
-- [DL-18000 기공소앱 키보드](project_dl18000_lab_keyboard.md) — 12/28 DL-18001 Android 재현·구현(RootNavigator 화면 전환 시 KeyboardController.dismiss) 완료, 커밋 14848a1d push·PR 대기, iOS 미확인.
+- [DL-18000 기공소앱 키보드](project_dl18000_lab_keyboard.md) — 12/28 DL-18001 Android 재현·구현(RootNavigator 화면 전환 시 KeyboardController.dismiss) 완료, PR #100(→ release/v1.1.2) 리뷰 대기, iOS 미확인.
 - [DL-17665/17671 PVS·픽업과 납기](project_dl17665_order_pvs_tat.md) — 웹 PR4987 4파일·Office PR368 1파일 구현/푸시/리뷰 정리 완료. 사용자 최종 메모리·대기 요청, 머지배포는 별도 지시. Lab앱 제외·앱 신규Retry UI 보류·자동추적 없음.
 - [공수는 에이전트 연속 작업 기준](feedback_estimate_agent_workflow.md) — 12/8: 무보조 개발자 몇 달 식 견적 금지, 레퍼런스·시안·API 전제로 일 단위 계획
 - [미완성 초안을 제품에 넣지 않기](feedback_no_temporary_product_features.md) — 11/26: 미확정 방향은 계획으로만, 합의 후 구현. 보류 초안의 실제 UI 연결은 정리.
