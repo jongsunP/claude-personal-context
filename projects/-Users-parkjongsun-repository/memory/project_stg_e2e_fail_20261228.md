@@ -1,6 +1,6 @@
 ---
 name: project-stg-e2e-fail-20261228
-description: 12/28 STG E2E 실패 5건 원인(STG 카테고리 이름 변경)과 E2E 수정 — STG 30/30·DEV 34/34 통과, 커밋·PR 대기
+description: 12/28 STG E2E 실패 5건 원인(STG 카테고리 이름 변경)과 E2E 수정 — STG 30/30·DEV 34/34 통과, PR #5160(→release/v1.98.0) 리뷰 대기
 metadata:
   type: project
 ---
@@ -14,3 +14,5 @@ metadata:
 추가(같은 날): STG는 12/24부터 같은 5건 실패. DEV 마지막 12/24 run은 별개 2건 — denture `Co-Cr Frame` 옵션 삭제(DEV 데이터), labShipment 픽업 DHL 실패(12/25 휴일·외부). 수정·검증은 DEV·STG 둘 다.
 
 수정 완료(같은 날, Jira 없음): 워크트리 `worktrees/dentlink-client-stg-e2e-20261228`의 로컬 브랜치 `feat/e2e-catalog-sync`. catalog.ts 환경별 카테고리 상수 + lifecycle 회귀 보강. STG focused 30/30, 로컬+DEV focused 34/34(denture 포함). 미커밋, PR 대상(release/v1.98.0·develop 등)은 사용자 결정.
+
+PR: ab7e2b454 커밋, PR #5160 → release/v1.98.0 리뷰 대기. 새 워크트리는 Git 무시 파일 `coverage-baseline.json`이 없어 pre-push가 '커버리지 하락'으로 막힘 — shared가 base와 같으면 `pnpm coverage:baseline` 후 푸시.
