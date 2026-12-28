@@ -26,6 +26,6 @@ type: project
 - 정상: 검색 제출·스크롤·상단 탭 전환·필터 열기·시트 X 닫기.
 - DEV 주문 1000000151 치과 의사 시트 오탭 있음, 저장은 안 된 것으로 판단(서버 미조회).
 
-## 12/28 구현 (미커밋)
+## 12/28 구현 (커밋 14848a1d, origin/feat/DL-18001 push 완료)
 - `RootNavigator.handleStateChange`에서 가장 안쪽 route key가 바뀌면 `KeyboardController.dismiss()`. `Keyboard.dismiss()`는 닫히는 화면(채팅→뒤로)에서 안 내려가 교체.
-- 시트 닫힘 처리는 원본에서도 내려가 불필요 → 되돌림. Jira 진행 중. Android 에뮬 검증 완료, iOS 미확인. 커밋·PR 대기.
+- 시트 닫힘 처리는 원본에서도 내려가 불필요 → 되돌림. Jira 진행 중. Android 에뮬 검증 완료, iOS 미확인. PR 대기.
