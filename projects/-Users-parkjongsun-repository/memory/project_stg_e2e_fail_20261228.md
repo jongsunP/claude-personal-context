@@ -10,3 +10,5 @@ metadata:
 **Why:** FE는 API 이름을 그대로 쓰고, E2E가 이름으로 카테고리를 고른다(crown.ts의 "Restoration" 부분 일치가 Implant Restorations를 누름).
 
 **How to apply:** 수정은 `e2e/clinic/steps/order/order-cases/crown.ts`·`veneer.ts`·`steps/feedback/create-feedback-order.ts`의 카테고리 이름을 환경 차이 대응 + 정확 일치로. 브랜치·수정·STG/DEV 순차 재실행은 사용자 승인 후. 정본 codex-personal-context projects/dentlink-client-e2e.md.
+
+추가(같은 날): STG는 12/24부터 같은 5건 실패. DEV 마지막 12/24 run은 별개 2건 — denture `Co-Cr Frame` 옵션 삭제(DEV 데이터), labShipment 픽업 DHL 실패(12/25 휴일·외부). 수정·검증은 DEV·STG 둘 다.
