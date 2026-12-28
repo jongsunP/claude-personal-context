@@ -190,5 +190,6 @@
 
 - [관리자 VOC 등록·수정과 관리자 QA](dentlink-notion-api-research.md) — #5052·#5057·#5085·#5092 병합, #5092 사용자 배포 확인. 12월 17일 DL-17999 후속 #5098 release/v1.97.0@754ed5bbd 병합. 최종 수정 포함, CodeRabbit 미해결 0건, Jira 완료. 개발·스테이징 배포 완료는 사용자 확인. 예약 없음.
 - “레보푸시 정리해줘” 요청 시 codex-personal-context/skills/revopush-cleanup/SKILL.md 적용. 치과·기공소 양 OS 개발과 스테이징의 최신본·현재 배포본·필요한 기반 릴리스를 보존. 상용은 별도 명시 요청 시만 다룬다. 삭제 대상이 있을 때만 첫 삭제 직전 전체를 묶어 한 번 승인받고, 승인된 대상만 삭제·검증한다. 이후 추가·변경된 대상은 보류한다. 12/21 개발 4개·치과 스테이징 6개 삭제, 8곳 각 2개 보존·설정 동일 및 --resume 대조 확인. RevoPush 웹 로그아웃 후 기존 Google 세션의 CLI Owner로 비밀번호 없이 재로그인 검증. 인증 직후 404는 Back Home으로 복구하고 Profile 계정과 대상 앱을 확인한다. Google 세션 만료·자동 완성은 미검증이며 추가 인증은 사용자에게 맡긴다. 이력은 projects/dentlink-app.md, dentlink-lab-app.md 참고.
+- [12/28 STG E2E 실패 조사](project_stg_e2e_20261228.md) — 79/5/20, 조사 세션 local_0fbcf1f0 배정·추적 안 함
 - [12/28 사전 검토 3건 조사](project_precheck_3tasks_20261228.md) — DL-17442 PR #5156 1.98.0 병합·STG 배포, READY FOR QA·로컬 정리 완료, DL-18001은 PR #100으로 진행(별도 메모), DL-17426 제외
 - [답변은 항상 간단히](feedback_brief_answers.md) — 12/28: 질문별 핵심만 짧게, 과정·근거는 필요할 때만
