@@ -1,8 +1,14 @@
 ---
 name: 기공소앱 Android 필터 검색 키보드
-description: DL-18000 및 DL-18001 전용 세션 인계, 사용자 지시 전까지 대기
+description: DL-18001 12/28 조사 완료, 공통 규칙 2곳 제안·구현 승인 대기
 type: project
 ---
+
+## 2026-12-28 DL-18001 조사 결과 (구현 승인 대기)
+
+- 워크트리 `/Users/parkjongsun/Repository/worktrees/dentlink-lab-app-dl-18001` (`feat/DL-18001`@be12c3b5, 변경 없음).
+- 확인한 것: 제출(기본 blurAndSubmit)·스크롤(on-drag)·필터 열기(Keyboard.dismiss)는 내림. 주문 목록 상단 탭 전환, 두 목록의 항목 탭 후 이동(`keyboardShouldPersistTaps="handled"`), 모바일 `CustomBottomSheetModal` 닫힘에는 내림 처리가 없다. Android IME 잔류는 추정이라 기기 확인이 필요하다.
+- 제안: ① RootNavigator `handleStateChange`에서 포커스 route key가 바뀌면 `KeyboardController.dismiss()` ② CustomBottomSheetModal 닫힘 시 내림. JS만 바꾼다. 상세는 codex-personal-context projects/dentlink-lab-app.md 12/28.
 
 ## 2026-12-17 DL-18000 · 기공소앱 Android 필터 검색 키보드 유지
 
