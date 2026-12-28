@@ -1,0 +1,14 @@
+---
+name: project_precheck_3tasks_20261228
+description: 12/28 사전 검토 3건(DL-17442·DL-18001·DL-17426)을 사무실 Claude 메인이 이어받아 조사만 함 — 구현·세션 생성 전
+metadata:
+  type: project
+---
+
+12/28 Codex 메인이 검토하고 "다른 에이전트에서 진행"으로 넘긴 3건을 사용자가 사무실 Claude 메인에 가져왔다. 사용자 지시는 "전체 싱크 후 3건 조사"이고, 작업 세션은 아직 만들지 않는다(사용자가 "아직 파악부터").
+- 싱크: 원본 checkout 웹 master·치과앱 main·기공소앱 main으로 맞춤(clean). 열린 본인 PR 없음.
+- DL-17442(어드민 정산 기공소명 검색): `admin/src/lib/Settlement/useSettlementFields.tsx`의 labId 필터를 `type:"search"` + `searchFilterType:"LAB"`로 바꾸면 됨. BE 불필요, 낮음. DL-17443도 지금은 Frankie 담당.
+- DL-18001(기공소앱 Android 키보드): 댓글 45849 = 포커스 아웃 시 공통으로 자연스럽게 내리기, 필요하면 입력 전수조사. `SearchTextInput` 사용처 6곳, 공통 dismiss 없음. 공통 규칙 하나로 설계(중간).
+- DL-17426(알림센터 E2E): 웹 E2E에 알림센터 spec 없음. 환경·계정·데이터·실푸시 결정이 먼저(중간~높음).
+
+**How to apply:** 구현은 사용자 승인 후 진행하고, 승인되면 전용 워크트리와 작업 세션으로 넘긴다. 정본은 codex `projects/dentlink-fe.md` 12/28 항목.

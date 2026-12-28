@@ -1,4 +1,8 @@
-- [기공소 전용 주문 상세 DL-17717·DL-17718](project_dl17717_lab_order_detail.md) — 웹·앱 공통 확정 결정은 개인 컨텍스트 체크포인트 맨 위. 12/14 PR #67(feat/DL-17718 2ab153e → release/v1.1.1) 리뷰 대기, 기기 확인은 다른 곳에서. 12/14 DEV 전 최종 점검 5608dc3 푸시(회수 허용 포함, PR 미생성). 이후 배송 일정 시안 변경(예정일 유지+완료일) 2ab153e 푸시. 앱 feat/DL-17718 7583fc9 푸시(시안 최종 점검·연관 피드백 펼침·하단 바 안전 영역·추가 정보 탭 이동·상태 진행 단계 반영), 이후 E2E·Amplitude 후속(DL-17877·17871) 95e6978 푸시·세 카드 앱 상황 댓글·Jira 상태는 웹 에이전트가 이동. 12/11 b17ce62 추가 정보 하단 흰 영역 제거·접기 튐 없이(사용자 결정). fa1cfc5 앵커 탭 선택 규칙 통일(짧은 섹션 건너뜀 해결). 91df858 웹 인계 반영·타 기공소 조회 전용 배너, 6110099 굵은 라벨 mono900·리메이크 보라 테두리 푸시. c8a8862 최종 검토: 앱 FE 개발 완료, BE 대기·QA만 남음. 피드백 데이터 BE 대기.
+- [DL-18097 기공소 웹 리메이크 배송 정보](project_dl18097_remake_shipping.md) — 웹 DL-18097·앱 DL-18099 디자인 진행 중·제작 대기 중 등록된 출고 예정일 유지. 로컬 수정, 검증 완료. 미커밋.
+- [DL-18051 치과앱 Case Preference 소개 화면](project_dl18052_case_preference.md) — DL-18052 개발 마감. 스테이징 양 OS 직접 진입 정상, PM이 QA 상태 관리. 상용 미확인, 전용 로컬 작업본 정리 완료.
+- [DL-18036 치과 알림 설정 멤버 병원명](project_dl18044_notification_member.md) — 웹 DL-18044·앱 DL-18045 작업 이력.
+- [기공소 주문 상세 DL-17717·DL-17718, DL-17876 Amplitude 특이사항](project_dl17717_lab_order_detail.md) — 12/17 기공소 주문 상세 FE 조치 완료. 웹 #5104 병합·사용자 배포, 앱 #81 병합·스테이징 및 개발 CodePush 활성화. QA 대기 9건, 추가 요청 시 재개. 피드백 배치는 DL-17935 최종, DL-17988 재발 시 별도 이슈로 분리. 링크톡 스티키 별도 보관.
+- [Dentlink 앱 배포 명령과 기공소 개발 iOS 서명](feedback_dentlink_app_delivery_scripts.md) — 지정 Yarn 스크립트로 한 건씩 배포한다. Match 성공 후 아카이브 서명 불일치 시 빌드 한정 프로필 지정 절차를 확인한다.
 - [DL-17594 기공소 가입 주소 검색](project_dl17594_lab_signup_postcode.md) — 웹 Draft PR #5004, CodeRabbit 전체 리뷰 완료·수정 요청 0건.
 - [DL-17674 치과 피드백 알림 설정](project_dl17674_feedback_notification.md) — 사용자 단위 표시·저장 모의 확인, BE 응답과 기존 설정 이관 QA 대기.
 - DL-17727 치과 웹 신규 픽업 PR #5009와 문구 후속 #5013이 웹 1.96.0에 병합됨(후속 70d5defa8). 사용자 배포 완료 보고, Jira READY FOR QA 확인. 비용 대상 없음·혼합 로컬 모의 검증 완료, 배포 환경 QA 대기. 개인 컨텍스트 projects/dentlink-pickup-confirmation-dl-17727.md 참조.
@@ -10,6 +14,7 @@
 
 - [DL-17636 E2E 실행·알림 조사](project_dl17636_e2e_workflow_audit.md) — 별도 세션·web worktree 준비 위임, DEV/STG/PR 트리거와 Slack 정책 읽기 전용 조사.
 # Memory Index
+- [DL-18000 기공소앱 키보드](project_dl18000_lab_keyboard.md) — 주문 상세와 분리해 인계, 착수 지시 대기.
 - [DL-17665/17671 PVS·픽업과 납기](project_dl17665_order_pvs_tat.md) — 웹 PR4987 4파일·Office PR368 1파일 구현/푸시/리뷰 정리 완료. 사용자 최종 메모리·대기 요청, 머지배포는 별도 지시. Lab앱 제외·앱 신규Retry UI 보류·자동추적 없음.
 - [공수는 에이전트 연속 작업 기준](feedback_estimate_agent_workflow.md) — 12/8: 무보조 개발자 몇 달 식 견적 금지, 레퍼런스·시안·API 전제로 일 단위 계획
 - [미완성 초안을 제품에 넣지 않기](feedback_no_temporary_product_features.md) — 11/26: 미확정 방향은 계획으로만, 합의 후 구현. 보류 초안의 실제 UI 연결은 정리.
@@ -59,7 +64,7 @@
 - [앱 기기 테스트는 로컬 DEV](feedback_app_local_test_dev.md) — 11/23: 따로 지시 없으면 시뮬·에뮬 확인은 항상 로컬 DEV 빌드·DEV API·DEV 계정
 - [앱 신규 스크린 안전영역·배경 필수](feedback_app_safe_area_background.md) — 스크린 추가 때 노치/헤더/본문색·inset·진입/복귀 및 기존 홈/프로필 영향 반드시 챙김; 실행검증은 위험 기반
 - [세션 폴더 기본값 ~/Repository](feedback_session_folder_repository_default.md) — 11/20: 따로 지정 없으면 조사·구현 모든 새 세션 cwd=~/Repository, 구현은 worktree 경로를 브리프에·repo 지침/E2E 가드 직접 수행
-- [판단과 지침 예외 협의](feedback_collaborative_decisions.md) — 권장안·짧은 이유·확인할 선택을 설명, 승인된 일반 실행은 재질문 없음. 개별 예외 승인을 일괄 승인으로 확대하지 않음
+- [자체 판단 즉시 공유와 예외 협의](feedback_collaborative_decisions.md) — 모든 작업에서 스스로 결정한 내용·이유·영향을 결과와 무관하게 즉시 사용자에게 알리고 최종 보고에도 요약. 결정·승인이 필요하면 먼저 확인
 - [작업 완료·릴리즈 후 대청소](feedback_owned_work_records_closeout.md) — 최신 요약/색인·메모리·세션·로컬 잔여물과 릴리즈 env/설정 변경까지 확인, 값 접근·삭제 승인 경계 유지
 - [브라우저는 인앱·비표시 우선](feedback_browser_visibility_default.md) — 일반 조사·자동화의 외부 창 깜박임 방지. 외부 visible은 사용자 요청/실제 필요 시, CfT 격리와 표시 모드 구분
 - [제품 간 동일 동작 검증](feedback_equivalent_product_behavior.md) — 같은 요구는 웹·양앱을 함께 대조. 저장 입력 차단과 비활성 색상 구분, 최종 영향 플랫폼 검증 없이 완료로 묶지 않음
@@ -77,7 +82,7 @@
 - [실행 탭 안내·보고 범위](feedback_running_services_and_report_scope.md) — 계속 켜 둘 탭과 닫아도 될 탭을 구분해 안내, 사무실 Mac 미커밋은 보고에서 제외
 - [Codex 지침 승계](feedback_codex_guidelines_adopted.md) — codex-personal-context가 정본(읽는 순서·Claude Code 대응표), 핵심 규칙 요약, 기록은 양쪽에
 - [언어 및 말투 설정](feedback_language.md) — 항상 한글 존댓말로 일관되게 응답 (반말 혼용 금지)
-- [메모리 자동 저장 기준](feedback_memory_management.md) — 작업 마무리/중요 판단 시 자동 저장·push, 일관된 협업 방식 유지
+- [메모리 자동 저장 기준](feedback_memory_management.md) — 작업 마무리와 중요 결정 저장. 사용자 의견·함께 해결한 문제는 재사용 기준으로 남기고 애매할 때 먼저 확인
 - [툴 사용 권한 사전 허락](feedback_permissions.md) — 작업 중 모든 툴 사용 묻지 않고 바로 진행 (외부 영향 제외)
 - [긴 작업 중간 보고](feedback_progress_update.md) — 1분 이상 무응답 금지, 간략한 진행 상황 텍스트 보고 필수
 - [개인 설정 기본값](feedback_personal_settings_default.md) — 별도 지정 없으면 모든 설정은 ~/.claude/ 개인 설정에 적용
@@ -107,6 +112,7 @@
 - [인수 작업은 리뷰 대응만](feedback_handoff_review_scope.md) — 완성된 작업의 리뷰 지적 처리 시 범위 한정, 무관 사항을 확인 필요로 올리지 않음
 
 ## Project
+- [주문 상세 전환 후 앱 기능 비교](project_app_parity_20261221.md) — 12/21 양쪽 상세 네이티브, 남은 웹뷰·모바일웹 대비 미지원·PC 제한 구분. 배포 가정, 코드 검토만 수행.
 
 - [DL-17688 앱 타 치과 피드백](project_dl17688_office_app_feedback.md) — PR #371 병합, 2.2.6 스테이징·개발 CodePush 활성화, READY FOR QA.
 - [앱 미지원 조사 DL-17202 갱신](project_app_parity_jira_refresh_20261123.md) — 11/23 Payment History 조회·Statements View 연결 추가 확인, Jira 완료. 개인 기록만 갱신, 구현 없이 세션 유지·대기
@@ -115,7 +121,8 @@
 - [11/16 로컬 브랜치·worktree 정리](project_local_cleanup_20261116.md) — 28브랜치·4worktree 정리 완료, 진행 세션 소유/현재 릴리즈/Lab 근거 부족4개 보존
 - [DLDS 준비용 워크트리 보관 판단](project_dlds_worktree_retention.md) — 11/16 사용자 승인으로 빈 준비용 사본 삭제 완료. 필요 시 최신 master에서 재준비, Studio/PR62/복구 백업 보존
 - [디자인 Reject 캡처 exocad 원인(11/20)](project_design_reject_capture_exocad_20261120.md) — Firefox에서 HTML 복제 캡처가 WebGL 모델 누락, Chrome은 화면공유로 정상. 노션 공유 완료, 방향은 팀 회의 후
-- [알림센터 최종 상태(11/23)](notification-center-resume-20261116.md) — 웹1.94.0·Office2.2.5·Lab1.0.6 master/main 통합, 앱 Production v89/v22 활성·작업 마감·세션 보관. DL-17533 완료, DL-17535·17469 보류·치과 기존 설치 OTA 원인 미확정은 별도
+- [알림센터 최종 상태(11/23)](notification-center-resume-20261116.md) — 웹1.94.0·Office2.2.5·Lab1.0.6 master/main 통합, 앱 Production v89/v22 활성·작업 마감·세션 보관. DL-17533 완료, DL-17469 보류·치과 기존 설치 OTA 원인 미확정은 별도
+- [DL-17535 치과 주문 수정](dentlink-pending-order-dl-17535.md) — 12/14 웹 #5056·치과앱 #385 릴리즈 머지 완료. QA 이슈 또는 배포 요청까지 대기
 - [알림 설정 즉시 표시·개발 전달 완료](notification-settings-immediate-20261113.md) — 11/13 로컬확인후 웹DEVPR4891→develop7c8eef28c 배포시작, Officev147both/LabiOSv46·Androidv45 게시·활성. PR유지/Jira댓글·공통지침·기록완료. 후속4구현실DEV저장/원복으로첫GET구값→두번째반영값확인,저장확인GET유지·추가수정없음. 사용자실기기QA결과대기. 후속 웹문구/스타일 a67e1e215 푸시·미배포; 1.93 후 Office 자체주문상세 랜딩 DL-17436 ToDo(기공소제외). 번역시트/사용처 동기화는11/11부터중단,코드ko/en만관리·검증.
 - [알림센터 11/13 보완·앱 전달 이력](notification-center-parity-20261113.md) — 직전 배포 이력: 11/13 16시 Web b6cffe2f8→DEV b8ce6c6ae 시작, Office v146/v146·Lab v45/v44 게시. 저장 깜박임·동등 흐름·조회 중복 수정/양OS 검증. 새 Amplitude 없음. iOS 아이콘 실행 배너는 기존탭방지와 다른 미확정 제보. 기존PR 유지·지침/기록 후 대기
 - [알림센터 11/13 개발 QA 이력](notification-center-redeploy-20261113.md) — 11/13 명시 승인 후 DEV PR4888→develop f9d5fde66 양 웹 배포 시작만 확인. Office v145/v145(2.2.4), Lab v44/v43(1.0.5) 게시·활성, 기존 PR 유지. 이전 미배포 후속 포함. 실제 웹 결과/기기 적용·QA는 사용자 확인. 본인 Jira17058/17059/17060/17425 최신 전달 댓글 정리·개발완료 유지, 사용자 제보까지 자동 추적 없이 대기.
@@ -157,6 +164,7 @@
 - [DL-13254 링크 모음](reference_dl13254_links.md) — AOX 관련 Figma 디자인·FigJam 보드·Notion Component 문서·Jira 티켓 URL
 - [스테이징 배포 태그 형식](reference_stg_deploy_tag.md) — 코드 변경 없이 배포 시 `stg/clinic/[브랜치명]` 태그 push 사용
 - [스웨거 생성 파일 그대로](swagger-generated-files-as-is.md) — 생성 결과 커밋, 변경은 FE 가공 계층에만
+- [Jira 업무 기록과 실제 답변 분리](feedback_jira_records_and_replies.md) — 업무 기록은 에이전트가, 실제 답변은 사용자 검토. 기본은 대화에 초안만. 태그는 사용자가 직접.
 - [BE 안내는 멘션 기준으로 찾기](jira-find-be-comments-via-mentions.md) — 상위 카드에 없으면 BE 본인 카드의 사용자 멘션 댓글 확인
 - [알림센터 참조 자료](reference-notification-center-sources.md) — 노션 기획서·Jira DL-16140 상하위 카드·DL-17114 BE 안내·PM Slack
 - [dev API 직접 조회](dev-api-live-check-with-test-accounts.md) — 키체인 테스트 계정으로 로그인해 실제 응답 확인, 사용자에게 달라고 하지 않기
@@ -178,5 +186,8 @@
 - 12/3 치과 앱 태그 조사. Git `v2.2.6.1`은 main에 병합된 #345의 바이너리별 계산 결과, 상용 RevoPush는 양 OS v90 활성. 수동 정정명과 dev·staging 보존 수, production 2.2.4용 v87 보존 여부를 Daniel에게 확인한다. release 보존, 병합·완료된 원격 feat만 정리 후보. 제품 변경 없이 조사 종료. 상세와 재개 채팅은 codex-personal-context/projects/dentlink-app.md.
 - 치과 앱 태그·RevoPush 12/3 권한 확인: GitHub 쓰기 가능, 현 CLI 계정은 양 OS Owner. 팀 가이드상 버전별 삭제는 Owner 웹 화면에서 가능하다. 웹 로그인은 미검증. 담당자 확인과 사용자 승인 후 실행. 정본 codex-personal-context/projects/dentlink-app.md.
 - 12/3 최종: 종선님 원격 작업 브랜치 치과 24개·기공소 10개 삭제. 치과 RevoPush 개발·스테이징은 최신과 기반 각 2개, 상용은 양 OS v82·v89·v90으로 사용자가 마감했다. 치과 앱 11/30 배포 커밋 1a5e6b46의 Git 태그와 기존 GitHub Release를 v2.2.6.90으로 정정하고 원격 v2.2.6.1 삭제를 확인했다. 세 요청 마감. 정본 projects/dentlink-app.md.
+- 12/24 Daniel 미사용 브랜치 요청. 사용자가 별도로 지정한 치과 feat/DL-17535-hold-edit(#389 미병합 종료) 추가 삭제 포함, 종선님 원격 치과앱 6개·기공소앱 7개 삭제 후 원격 검증 완료. 기공소 feat/DL-18099는 배포 진행 건으로 유지. 로컬·공용·릴리스·타인 브랜치 변경 없음. projects/dentlink-app.md, dentlink-lab-app.md 참고.
 
-- [DL-17765 관리자 VOC 등록](dentlink-notion-api-research.md) — 12월 8일 주문 탐색·문항·등록 API 연결. master 원본 Draft #5030(248ffb95f) 재리뷰 완료. develop #5039 병합. 후속으로 VOC 노션 데이터 소스 제한을 로컬에서 해제하고 모의 응답 검증 완료.
+- [관리자 VOC 등록·수정과 관리자 QA](dentlink-notion-api-research.md) — #5052·#5057·#5085·#5092 병합, #5092 사용자 배포 확인. 12월 17일 DL-17999 후속 #5098 release/v1.97.0@754ed5bbd 병합. 최종 수정 포함, CodeRabbit 미해결 0건, Jira 완료. 개발·스테이징 배포 완료는 사용자 확인. 예약 없음.
+- “레보푸시 정리해줘” 요청 시 codex-personal-context/skills/revopush-cleanup/SKILL.md 적용. 치과·기공소 양 OS 개발과 스테이징의 최신본·현재 배포본·필요한 기반 릴리스를 보존. 상용은 별도 명시 요청 시만 다룬다. 삭제 대상이 있을 때만 첫 삭제 직전 전체를 묶어 한 번 승인받고, 승인된 대상만 삭제·검증한다. 이후 추가·변경된 대상은 보류한다. 12/21 개발 4개·치과 스테이징 6개 삭제, 8곳 각 2개 보존·설정 동일 및 --resume 대조 확인. RevoPush 웹 로그아웃 후 기존 Google 세션의 CLI Owner로 비밀번호 없이 재로그인 검증. 인증 직후 404는 Back Home으로 복구하고 Profile 계정과 대상 앱을 확인한다. Google 세션 만료·자동 완성은 미검증이며 추가 인증은 사용자에게 맡긴다. 이력은 projects/dentlink-app.md, dentlink-lab-app.md 참고.
+- [12/28 사전 검토 3건 조사](project_precheck_3tasks_20261228.md) — DL-17442 낮음(LAB 검색 필터), DL-18001 공통 키보드 규칙, DL-17426 범위 결정 먼저. 구현·세션 전
