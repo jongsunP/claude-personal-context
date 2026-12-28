@@ -14,7 +14,7 @@
 
 - [DL-17636 E2E 실행·알림 조사](project_dl17636_e2e_workflow_audit.md) — 별도 세션·web worktree 준비 위임, DEV/STG/PR 트리거와 Slack 정책 읽기 전용 조사.
 # Memory Index
-- [DL-18000 기공소앱 키보드](project_dl18000_lab_keyboard.md) — 12/28 DL-18001 Android 재현·구현(RootNavigator 화면 전환 시 KeyboardController.dismiss) 완료, PR #100(→ release/v1.1.2) 리뷰 대기, iOS 미확인.
+- [DL-18000 기공소앱 키보드](project_dl18000_lab_keyboard.md) — 12/28 DL-18001 마감: PR #100(→ release/v1.1.2) 리뷰 대기, JS만, iOS 미확인. 워크트리 유지·실행 환경 종료.
 - [DL-17665/17671 PVS·픽업과 납기](project_dl17665_order_pvs_tat.md) — 웹 PR4987 4파일·Office PR368 1파일 구현/푸시/리뷰 정리 완료. 사용자 최종 메모리·대기 요청, 머지배포는 별도 지시. Lab앱 제외·앱 신규Retry UI 보류·자동추적 없음.
 - [공수는 에이전트 연속 작업 기준](feedback_estimate_agent_workflow.md) — 12/8: 무보조 개발자 몇 달 식 견적 금지, 레퍼런스·시안·API 전제로 일 단위 계획
 - [미완성 초안을 제품에 넣지 않기](feedback_no_temporary_product_features.md) — 11/26: 미확정 방향은 계획으로만, 합의 후 구현. 보류 초안의 실제 UI 연결은 정리.
@@ -190,5 +190,5 @@
 
 - [관리자 VOC 등록·수정과 관리자 QA](dentlink-notion-api-research.md) — #5052·#5057·#5085·#5092 병합, #5092 사용자 배포 확인. 12월 17일 DL-17999 후속 #5098 release/v1.97.0@754ed5bbd 병합. 최종 수정 포함, CodeRabbit 미해결 0건, Jira 완료. 개발·스테이징 배포 완료는 사용자 확인. 예약 없음.
 - “레보푸시 정리해줘” 요청 시 codex-personal-context/skills/revopush-cleanup/SKILL.md 적용. 치과·기공소 양 OS 개발과 스테이징의 최신본·현재 배포본·필요한 기반 릴리스를 보존. 상용은 별도 명시 요청 시만 다룬다. 삭제 대상이 있을 때만 첫 삭제 직전 전체를 묶어 한 번 승인받고, 승인된 대상만 삭제·검증한다. 이후 추가·변경된 대상은 보류한다. 12/21 개발 4개·치과 스테이징 6개 삭제, 8곳 각 2개 보존·설정 동일 및 --resume 대조 확인. RevoPush 웹 로그아웃 후 기존 Google 세션의 CLI Owner로 비밀번호 없이 재로그인 검증. 인증 직후 404는 Back Home으로 복구하고 Profile 계정과 대상 앱을 확인한다. Google 세션 만료·자동 완성은 미검증이며 추가 인증은 사용자에게 맡긴다. 이력은 projects/dentlink-app.md, dentlink-lab-app.md 참고.
-- [12/28 사전 검토 3건 조사](project_precheck_3tasks_20261228.md) — DL-17442 PR #5156(→1.98.0, 정산 목록·상세 2곳, 리뷰·STG 확인 대기), DL-18001 공통 키보드 규칙, DL-17426 제외
+- [12/28 사전 검토 3건 조사](project_precheck_3tasks_20261228.md) — DL-17442 PR #5156(→1.98.0, 정산 목록·상세 2곳, 리뷰·STG 확인 대기), DL-18001은 PR #100으로 진행(별도 메모), DL-17426 제외
 - [답변은 항상 간단히](feedback_brief_answers.md) — 12/28: 질문별 핵심만 짧게, 과정·근거는 필요할 때만
