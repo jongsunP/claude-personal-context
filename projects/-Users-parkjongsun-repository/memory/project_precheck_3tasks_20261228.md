@@ -18,3 +18,5 @@ metadata:
 사용자 결정(12/28): DL-17426 알림센터 E2E는 제외한다(사용자가 아카이빙, 에이전트는 무시). 남은 대상은 DL-17442, DL-18001.
 
 12/28 배정: DL-17442는 `worktrees/dentlink-client-dl-17442` + 세션 local_7db48057…, DL-18001은 `worktrees/dentlink-lab-app-dl-18001` + 세션 local_8bc70544…(둘 다 top-level). 조사·보고만 하고 구현은 승인 후.
+
+DL-17442 조사 결과(12/28, 작업 세션): 처리 가능, 낮음, BE 불필요. 정산 목록 API는 labId만 받아 자유 텍스트는 BE가 필요하므로, 다른 관리자 목록과 같은 "이름 검색 후 선택" 방식으로 `useSettlementFields.tsx` 한 곳만 바꾼다. 같은 ID 입력 필터가 있는 정산 상세·공휴일·추가비용 화면의 포함 여부는 사용자가 정한다. `/admin/filters`가 ID 숫자 키워드와도 맞는지(URL 복원 표시)는 관리자 DEV 계정이 키체인에 없어 확인하지 못했다. 승인 대기.
