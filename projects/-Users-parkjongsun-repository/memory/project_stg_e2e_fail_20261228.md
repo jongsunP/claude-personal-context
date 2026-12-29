@@ -1,6 +1,6 @@
 ---
 name: project-stg-e2e-fail-20261228
-description: 12/28 STG E2E 실패 5건 원인(STG 카테고리 이름 변경)과 E2E 수정 — STG 30/30·DEV 34/34 통과, PR #5160(→release/v1.98.0) 리뷰 대기
+description: 12/28 STG E2E 실패 5건 원인(STG 카테고리 이름 변경)과 E2E 수정 — PR #5160 release/v1.98.0 병합·정리 완료
 metadata:
   type: project
 ---
@@ -18,3 +18,5 @@ metadata:
 PR: ab7e2b454 커밋, PR #5160 → release/v1.98.0 리뷰 대기. 새 워크트리는 Git 무시 파일 `coverage-baseline.json`이 없어 pre-push가 '커버리지 하락'으로 막힘 — shared가 base와 같으면 `pnpm coverage:baseline` 후 푸시.
 
 12/29 사용자가 로컬에서 DEV·STG E2E를 직접 돌려 정상 확인(사용자 보고). 남은 것: PR #5160 리뷰·병합, develop 반영.
+
+마감(12/29): 사용자가 #5160 병합(a5699ed32). 워크트리·로컬/원격 브랜치·임시 파일 정리. STG 배포는 사용자 담당. 자동 E2E는 yml·Slack=master, 테스트·runner=배포된 stage 커밋. e2e/·scripts/만 바뀌면 STG Clinic 배포(clinic/** 경로)가 안 돌아 E2E도 안 돎 — 다음 clinic 배포 또는 수동 Office Stage E2E Workflow로 반영.
