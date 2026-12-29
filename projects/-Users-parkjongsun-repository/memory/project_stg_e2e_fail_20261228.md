@@ -16,3 +16,5 @@ metadata:
 수정 완료(같은 날, Jira 없음): 워크트리 `worktrees/dentlink-client-stg-e2e-20261228`의 로컬 브랜치 `feat/e2e-catalog-sync`. catalog.ts 환경별 카테고리 상수 + lifecycle 회귀 보강. STG focused 30/30, 로컬+DEV focused 34/34(denture 포함). 미커밋, PR 대상(release/v1.98.0·develop 등)은 사용자 결정.
 
 PR: ab7e2b454 커밋, PR #5160 → release/v1.98.0 리뷰 대기. 새 워크트리는 Git 무시 파일 `coverage-baseline.json`이 없어 pre-push가 '커버리지 하락'으로 막힘 — shared가 base와 같으면 `pnpm coverage:baseline` 후 푸시.
+
+12/29 사용자가 로컬에서 DEV·STG E2E를 직접 돌려 정상 확인(사용자 보고). 남은 것: PR #5160 리뷰·병합, develop 반영.
