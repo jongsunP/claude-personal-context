@@ -1,11 +1,19 @@
 ---
 name: project-design-reject-capture-exocad-20261120
-description: 웹 디자인 컨펌 Reject→Capture & annotate exocad 모델 누락(Firefox) 조사·노션 공유 마감(11/20), 다음 진행은 사용자 팀 회의 결정 대기
+description: 치과 웹 디자인 Reject 캡처 exocad 모델 누락(Firefox) DL-18193 — 12/29 구현, PR #5164 리뷰 대기
 metadata:
   type: project
 ---
 
-**현재 상태(11/20 마감):** 조사·재현·노션 공유 완료. 코드 수정·커밋·배포 없음. 다음 진행은 사용자가 팀 회의 후 결정해 지시할 때까지 대기(먼저 진행하거나 추적하지 않음).
+**현재 상태(12/29):** 사용자 지시로 Jira 카드 생성 후 구현. 상위 DL-18192(버그), 작업 카드 DL-18193(자동 생성, 담당을 Tom에서 종선님으로 변경 승인받음, Ready for Deploy). PR #5164 → release/v1.98.0 리뷰 대기, 커밋 fa41f86d4.
+
+- 방식: 치과앱(DL-14083, Daniel, 4/21)과 같음. 치과 `preview-file` API가 exocad HTML의 head에 `preserveDrawingBuffer` 스크립트를 넣고, `captureExocadCanvas`가 canvas를 직접 이미지로 저장. 11/20에 후보로 둔 화면 공유 방식은 쓰지 않음.
+- 확인: 실제 exocad 파일로 Mac Firefox 160(수정 전 누락·후 정상), Chromium, WebKit. 미확인: 로그인한 실제 화면, Windows Firefox.
+- 범위: 치과 웹만. 기공소 웹·앱은 Reject 캡처 기능 없음. 기공소앱에 이 기능이 생기면 치과앱의 exocad 처리도 함께 넣는다.
+- Daniel의 DL-18063(18064·18151)은 앱 STL이 검게 보이는 별개 문제.
+- worktree `~/Repository/worktrees/dentlink-client-dl-18193` 유지. 설치된 Firefox를 시험용으로 실행하면 대기 중 업데이트가 적용될 수 있음(159→160.0.1로 올라감) — 실행 전 확인.
+
+아래는 11/20 조사 기록.
 
 2026-11-20 Slack 제보(New York DMD Sandra Low, Thomas→Tom→Frankie) 조사. 단독 세션 "디자인 reject Capture&annotate exocad 화면 오류 조사"(메인에서 분리).
 
@@ -17,5 +25,5 @@ metadata:
 - 11/20 사용자 실제 Mac Firefox 159로 같은 승인 재현 확인(모델 누락). 원장님은 08:34 스크린샷 없이 사유만 반려 제출.
 - 팀 공유 노션: DEV Team/Development Documents "디자인 컨펌 Reject 캡처 시 exocad 3D 모델 누락 (Firefox)" https://app.notion.com/p/41ece072e82f816c8172eb1abe39a91f (FE·Issue, 재현 사진·Amplitude 근거·후보 방향). 수정 방향은 사용자가 팀 회의 후 결정.
 
-**Why:** 수정 방향(iframe 안 canvas 있으면 화면 공유 경로로 보내기 등)은 사용자 승인 후 구현. Firefox 화면 공유 경로(preferCurrentTab·CropTarget 미지원) 결과는 미검증.
+**Why:** DOM 복제로는 WebGL 내용이 옮겨지지 않는다.
 **How to apply:** 이어서 작업 시 위 사실에서 시작, 로컬 데이터는 주문 9000010104/승인 1834(exocad HTML).

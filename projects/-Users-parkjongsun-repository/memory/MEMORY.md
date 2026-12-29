@@ -121,7 +121,7 @@
 - [11/23 릴리즈 최종 로컬·메모리 정리](project_release_cleanup_20261123.md) — 웹 master·양앱 main/기본 checkout만, 원격 일치·모두 clean. 미사용 시트 인증 파일 제거, 알림센터·마케팅 세션 보관
 - [11/16 로컬 브랜치·worktree 정리](project_local_cleanup_20261116.md) — 28브랜치·4worktree 정리 완료, 진행 세션 소유/현재 릴리즈/Lab 근거 부족4개 보존
 - [DLDS 준비용 워크트리 보관 판단](project_dlds_worktree_retention.md) — 11/16 사용자 승인으로 빈 준비용 사본 삭제 완료. 필요 시 최신 master에서 재준비, Studio/PR62/복구 백업 보존
-- [디자인 Reject 캡처 exocad 원인(11/20)](project_design_reject_capture_exocad_20261120.md) — Firefox에서 HTML 복제 캡처가 WebGL 모델 누락, Chrome은 화면공유로 정상. 노션 공유 완료, 방향은 팀 회의 후
+- [디자인 Reject 캡처 exocad DL-18193](project_design_reject_capture_exocad_20261120.md) — 12/29 치과앱 방식으로 치과 웹 수정, PR #5164(→ release/v1.98.0) 리뷰 대기. 실제 화면·Windows Firefox 미확인.
 - [알림센터 최종 상태(11/23)](notification-center-resume-20261116.md) — 웹1.94.0·Office2.2.5·Lab1.0.6 master/main 통합, 앱 Production v89/v22 활성·작업 마감·세션 보관. DL-17533 완료, DL-17469 보류·치과 기존 설치 OTA 원인 미확정은 별도
 - [DL-17535 치과 주문 수정](dentlink-pending-order-dl-17535.md) — 12/14 웹 #5056·치과앱 #385 릴리즈 머지 완료. QA 이슈 또는 배포 요청까지 대기
 - [알림 설정 즉시 표시·개발 전달 완료](notification-settings-immediate-20261113.md) — 11/13 로컬확인후 웹DEVPR4891→develop7c8eef28c 배포시작, Officev147both/LabiOSv46·Androidv45 게시·활성. PR유지/Jira댓글·공통지침·기록완료. 후속4구현실DEV저장/원복으로첫GET구값→두번째반영값확인,저장확인GET유지·추가수정없음. 사용자실기기QA결과대기. 후속 웹문구/스타일 a67e1e215 푸시·미배포; 1.93 후 Office 자체주문상세 랜딩 DL-17436 ToDo(기공소제외). 번역시트/사용처 동기화는11/11부터중단,코드ko/en만관리·검증.
