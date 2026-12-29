@@ -8,7 +8,7 @@ metadata:
 **현재 상태(12/29):** 사용자 지시로 Jira 카드 생성 후 구현. 상위 DL-18192(버그), 작업 카드 DL-18193(자동 생성, 담당을 Tom에서 종선님으로 변경 승인받음, Ready for Deploy). PR #5164 → release/v1.98.0 리뷰 대기, 커밋 fa41f86d4.
 
 - 방식: 치과앱(DL-14083, Daniel, 4/21)과 같음. 치과 `preview-file` API가 exocad HTML의 head에 `preserveDrawingBuffer` 스크립트를 넣고, `captureExocadCanvas`가 canvas를 직접 이미지로 저장. 11/20에 후보로 둔 화면 공유 방식은 쓰지 않음.
-- 확인: 실제 exocad 파일로 Mac Firefox 160(수정 전 누락·후 정상), Chromium, WebKit. 미확인: 로그인한 실제 화면, Windows Firefox.
+- 확인: 실제 exocad 파일로 Mac Firefox 160(수정 전 누락·후 정상), Chromium, WebKit. 실제 디자인 컨펌 화면은 사용자가 로컬에서 정상 확인(12/29). 미확인: Windows Firefox.
 - 범위: 치과 웹만. 기공소 웹·앱은 Reject 캡처 기능 없음. 기공소앱에 이 기능이 생기면 치과앱의 exocad 처리도 함께 넣는다.
 - Daniel의 DL-18063(18064·18151)은 앱 STL이 검게 보이는 별개 문제.
 - worktree `~/Repository/worktrees/dentlink-client-dl-18193` 유지. 설치된 Firefox를 시험용으로 실행하면 대기 중 업데이트가 적용될 수 있음(159→160.0.1로 올라감) — 실행 전 확인.
