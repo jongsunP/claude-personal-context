@@ -5,7 +5,7 @@ metadata:
   type: project
 ---
 
-**현재 상태(12/29):** 사용자 지시로 Jira 카드 생성 후 구현. 상위 DL-18192(버그), 작업 카드 DL-18193(자동 생성, 담당을 Tom에서 종선님으로 변경 승인받음, Ready for Deploy). PR #5164 → release/v1.98.0 리뷰 대기, 커밋 fa41f86d4.
+**현재 상태(12/29):** 사용자 지시로 Jira 카드 생성 후 구현. 상위 DL-18192(버그), 작업 카드 DL-18193(자동 생성, 담당을 Tom에서 종선님으로 변경 승인받음, Ready for Deploy). PR #5164 → release/v1.98.0 승인 대기, 커밋 a517a03e9(CodeRabbit 1건 수정·해결).
 
 - 방식: 치과앱(DL-14083, Daniel, 4/21)과 같음. 치과 `preview-file` API가 exocad HTML의 head에 `preserveDrawingBuffer` 스크립트를 넣고, `captureExocadCanvas`가 canvas를 직접 이미지로 저장. 11/20에 후보로 둔 화면 공유 방식은 쓰지 않음.
 - 확인: 실제 exocad 파일로 Mac Firefox 160(수정 전 누락·후 정상), Chromium, WebKit. 실제 디자인 컨펌 화면은 사용자가 로컬에서 정상 확인(12/29). 미확인: Windows Firefox.
