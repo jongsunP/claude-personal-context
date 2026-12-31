@@ -8,7 +8,7 @@ metadata:
   modified: 2026-10-15T07:09:22.017Z
 ---
 
-`/Users/parkjongsun/Repository/codex-personal-context` (main 직접 push)는 이전 에이전트(Codex)가 Dentlink FE 작업 기록을 남긴 정본이다. 사용자가 "이전 에이전트가 하던 작업"을 이어달라고 하면 여기부터 본다.
+`/Users/parkjongsun/Repository-personal/codex-personal-context` (main 직접 push)는 이전 에이전트(Codex)가 Dentlink FE 작업 기록을 남긴 정본이다. 사용자가 "이전 에이전트가 하던 작업"을 이어달라고 하면 여기부터 본다.
 
 - 읽는 순서: AGENTS → BOOTSTRAP → SESSION_WORKFLOW → PROFILE/AI_WORKFLOW/DEVELOPMENT_STYLE → PROJECTS → `projects/<project>.md`
 - 프로젝트 파일 맨 위 `## 현재 상태 — YYYY-MM-DD <요약>`이 최신 체크포인트이고, 그 아래는 이력. 확정 정책·의도(예: 권한관리 부분 상세 허용 범위)가 본문에 있다.

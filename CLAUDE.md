@@ -8,7 +8,11 @@
 
 ```bash
 cd ~/.claude && git pull
-git -C ~/Repository/codex-personal-context pull --ff-only
+context_root="$HOME/Repository-personal/codex-personal-context"
+if [ ! -d "$context_root/.git" ]; then
+  context_root="$HOME/Repository/codex-personal-context"
+fi
+git -C "$context_root" pull --ff-only
 ```
 
 pull 후 변경사항이 있으면 "메모리 동기화 완료 (N개 파일 업데이트)" 와 같이 한 줄로 알려준다.
@@ -18,7 +22,9 @@ pull 후 변경사항이 있으면 "메모리 동기화 완료 (N개 파일 업�
 
 ## 이전 에이전트(Codex) 작업 이어받기
 
-`~/Repository/codex-personal-context`는 이전 에이전트가 쓰던 작업 지침·프로젝트 기록의 정본이다. Dentlink(dentlink-client / dentlink-app / dentlink-lab-app) 작업 지시를 받으면 이전 에이전트가 하던 방식 그대로 이어서 한다.
+사무실 Mac의 개인 작업은 `~/Repository-personal` 아래 해당 제품 경로에서 시작한다. 새 워크트리는 회사·개인 각각의 루트 아래 `worktrees/<저장소명>-<작업명>`에 둔다. 기존 세션 경로와 이력은 유지한다.
+
+사무실 Mac에서는 `~/Repository-personal/codex-personal-context` 한 곳을 회사와 개인 업무의 공통 지침·기록 정본으로 쓴다. Dentlink 작업은 `~/Repository`, ASJ 및 Wake Ride는 `~/Repository-personal` 아래의 실제 경로에서 실행한다. 다른 기기의 기존 경로는 유지한다. Dentlink(dentlink-client / dentlink-app / dentlink-lab-app) 작업 지시를 받으면 이전 에이전트가 하던 방식 그대로 이어서 한다.
 
 1. 작업 전 `PROJECTS.md`와 해당 `projects/<project>.md` 맨 위 "현재 상태"를 읽고, 제품 repo의 live Git(branch·HEAD·원격 차이·dirty·worktree)과 대조한다. 현재 사용자 지시와 live 상태가 기록보다 우선한다. 기록상 "대기"(PR 머지 대기 등)는 GitHub로 다시 확인한다.
 2. 작업 규칙은 그 repo의 `AGENTS.md`·`SESSION_WORKFLOW.md`·`AI_WORKFLOW.md`·`DEVELOPMENT_STYLE.md`를 따른다. 새 세션이 Dentlink 작업을 처음 맡으면 `BOOTSTRAP.md`의 Read Order(BOOTSTRAP → SESSION_WORKFLOW → PROFILE → AI_WORKFLOW → DEVELOPMENT_STYLE → PROJECTS → 해당 프로젝트 파일)를 따른다.
@@ -31,7 +37,7 @@ pull 후 변경사항이 있으면 "메모리 동기화 완료 (N개 파일 업�
 - 에이전트(사무실/집 × Codex/Claude Code, 이후 추가분)마다 메인세션은 하나이고 각자 따로 운영한다. 서로 통제하지 않으며 공통 기록은 codex-personal-context에만 둔다. `~/.claude`에는 Claude 실행에 필요한 것만 둔다.
 - Claude 메인: 사무실 Mac "Dentlink FE 메인세션 (사무실 Claude)"(폴더 `~/Repository`), 집 Mac "Dentlink FE 메인세션"(폴더 `~/repository`). 둘 다 저장소들이 모인 일반 폴더이며 같은 메모리 폴더 키를 쓴다. 정본은 codex-personal-context `projects/dentlink-fe.md`의 Session Ownership.
 - 메인은 접수·분류·조율·기록·마감만 맡고, 구현은 기능별 하위 세션에 맡긴다(작은 작업도 기본은 하위 세션). 넘긴 뒤에는 폴링하지 않는다. 메인세션은 보관하지 않는다.
-- 세션 폴더 기본값(2026-11-20): 사용자가 따로 지정하지 않으면 새로 만드는 모든 세션(조사·구현 포함)의 `cwd`는 `~/Repository`(집 Mac은 `~/repository`)로 한다.
+- Dentlink 세션 폴더 기본값(2026-11-20): 사용자가 따로 지정하지 않으면 새로 만드는 회사 세션(조사·구현 포함)의 `cwd`는 `~/Repository`(집 Mac은 `~/repository`)로 한다.
 - 하위 세션: 브랜치·worktree는 Git으로 직접 `feat/<Jira>`로 만들고, `start_session`에 `cwd`=`~/Repository`, `use_worktree: false`, `model`·`effort`는 생략(메인 상속)해서 만든다. 브리프에 작업할 repo/worktree 절대경로를 적는다. 만든 뒤 `get_session`으로 실제 모델을 확인한다.
 - 이 경우 repo의 CLAUDE.md·PR 전 E2E 가드 훅·repo 전용 스킬이 자동으로 켜지지 않으므로, 세션은 작업 전 해당 repo CLAUDE.md를 직접 읽고 PR 전 E2E 가드 절차를 직접 수행한다(가드 기록 우회 금지).
 

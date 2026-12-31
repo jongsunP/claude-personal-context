@@ -11,7 +11,7 @@ type: feedback
 - 기존 리뷰 후속은 승인 범위에서 처리한다. 미해결 댓글 0건과 리뷰 완료, Draft로 인한 리뷰 미실행은 구분한다.
 - 개발 완료·리뷰 승인·통합 QA·병합·배포를 구분하고 기존 권한 경계를 유지한다.
 
-정본: `/Users/parkjongsun/Repository/codex-personal-context/SESSION_WORKFLOW.md`의 User-Owned Work Records At Completion. 구체적 PR/Jira 상태는 해당 프로젝트 체크포인트와 실시간 조회를 따른다.
+정본: `/Users/parkjongsun/Repository-personal/codex-personal-context/SESSION_WORKFLOW.md`의 User-Owned Work Records At Completion. 구체적 PR/Jira 상태는 해당 프로젝트 체크포인트와 실시간 조회를 따른다.
 
 
 ## 릴리즈 후 대청소 — 2026-11-23 사용자 보완

@@ -10,4 +10,4 @@ type: feedback
 - 이전 turn metadata는 UI 변경 이전일 수 있다. 현재 선택 확인 또는 동일 적용이 불가능하면 그 제한을 설명하고 생성 전에 사용자에게 묻는다.
 - 생성 후 실제 적용값을 확인한다. Claude의 지원되는 상속 방식도 현재 메인 설정 확인 후 사용한다.
 - 이번 DL-17604 기존 세션은 유지한다. 앞으로 만드는 세션에 적용하며 기존 세션/전역 설정 변경은 하지 않는다.
-- 정본: `/Users/parkjongsun/Repository/codex-personal-context/AI_WORKFLOW.md`의 New Session Model And Reasoning Default.
+- 정본: `/Users/parkjongsun/Repository-personal/codex-personal-context/AI_WORKFLOW.md`의 New Session Model And Reasoning Default.

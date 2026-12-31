@@ -10,7 +10,7 @@ metadata:
 
 사용자는 두 대의 Mac을 사용한다.
 
-- **사무실 Mac**: 주 작업 환경이자 Codex 세션의 실행 호스트. 휴대폰·다른 PC는 이 Mac을 원격 제어하는 용도(원격화)이며 실행 환경 이전과 구분한다. 기록상 경로는 `/Users/parkjongsun/Repository/...`(대문자 R).
+- **사무실 Mac**: 주 작업 환경이자 Codex 세션의 실행 호스트. 휴대폰·다른 PC는 이 Mac을 원격 제어하는 용도(원격화)이며 실행 환경 이전과 구분한다. 2026-12-31부터 회사는 `~/Repository`, 개인 프로젝트와 공통 기록은 `~/Repository-personal`에 둔다.
 - **집 Mac**: 보조 환경. 경로는 `/Users/parkjongsun/repository/...`(소문자, APFS 대소문자 무시라 같은 경로로 동작). `~/.claude`와 codex-personal-context를 git으로 동기화해 이어서 작업한다.
 
 2026-11-11 사용자 의도: 특정 업무를 재개하기 전에 **집 Mac 작업환경을 사무실 Mac과 최대한 똑같이 맞추는 것**이 우선. 세팅 현황은 [[local-repo-setup-status]].

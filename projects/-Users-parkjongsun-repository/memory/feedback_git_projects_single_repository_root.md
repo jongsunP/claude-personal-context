@@ -1,8 +1,14 @@
 ---
-name: 모든 Git 프로젝트는 디바이스의 기존 저장소 루트 한곳
-description: 모든 디바이스의 Git 저장소와 worktree 생성 이동 정리는 기존 Repository 또는 repository 아래에서만
+name: 회사와 개인 저장소 위치 및 워크트리 생성
+description: 사무실 Mac은 회사 Repository와 개인 Repository-personal로 구분하고 다른 기기는 기존 루트를 유지
 type: feedback
 ---
+
+## 2026-12-31 사무실 Mac 현행 기준
+
+Dentlink 및 회사 워크트리는 `~/Repository` 아래에 유지한다. ASJ와 Wake Ride, 공통 `codex-personal-context`는 `~/Repository-personal`로 옮겼다. 회사에서도 같은 공통 저장소를 사용한다. 각 루트의 원본은 직하에, 새 링크드 워크트리는 해당 루트의 `worktrees/<저장소명>-<작업명>`에 둔다. 다른 기기의 기존 경로와 대소문자는 유지한다.
+
+이전 경로의 숨김 링크는 기존 세션용이다. 새 명령은 물리 경로를 쓴다. 기존 메인 경고는 11월 25일에 복구했다. 아래 단일 루트와 경고 미완료 기록은 당시 이력이다.
 
 ## 신규 워크트리 배치
 

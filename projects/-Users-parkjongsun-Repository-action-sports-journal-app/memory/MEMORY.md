@@ -1,10 +1,15 @@
+## 2026-12-31 사무실 Mac 경로 이전
+
+- 사무실 Mac은 `~/Repository-personal` 아래 action-sports-journal-app, codex-personal-context, wake-ride, wake-ride-lab, wake-ride-unity를 둡니다. 회사도 같은 공통 기록 정본을 씁니다. 다른 기기 경로는 유지합니다. 기존 숨김 링크는 예전 세션과 Unity Hub용이며 실제 작업은 새 경로입니다. ASJ 메인/서브 이력과 소속을 유지하고 신규 Codex 회사·ASJ 세션 실행과 공통 기록 접근을 검증했습니다.
+- ASJ와 공통 기록 저장소를 비공개로 바꿨습니다. ASJ master 2f16fa0은 경로 관련 변경만 포함합니다. 미커밋 WebView 7개 파일은 원본을 유지하고 비공개 archive/asj-webview-20261231 태그로 따로 보관했습니다. Unity v93 소스 59a3706과 Lab 80c910b 스냅샷도 비공개로 보관하고 유료 자산과 빌드 파일은 제외했습니다. Sites 변경과 ASJ 제품 추가 개발은 없습니다.
+
 ## 2026-12-29 ASJ 메인세션과 서브세션 · Action Sports Journal
 
 - ASJ 메인세션(01a2a67f-a070-75b0-bad8-61e18ff533bd)은 앱과 Wake Ride의 기획, 기술 판단, 승인된 개발과 QA, 기록을 맡습니다. ASJ 개발세션(01a2a68f-f3a3-7863-8bd3-e04270e8b40a)은 보관했습니다.
 - ASJ 서브세션(01a2c04e-ac8b-73d0-9831-6a26397277f3)은 BGM을 포함한 ASJ 전반의 질문·조사·검토용입니다. ASJ와 Wake Ride 개인 기록을 먼저 보고, 최신 맥락이 더 필요하면 메인의 기존 대화를 읽기 전용으로 확인합니다. 진행 확인을 위해 메인에 질문이나 프롬프트를 보내지 않습니다. 계획과 반영·배포를 구분하고 확인하지 못한 부분을 밝힙니다. 별도 요청이 있어야 메인 전달이나 개발을 실행합니다.
-- 정본은 기존 ~/Repository/codex-personal-context/projects/action-sports-journal-app.md 입니다. 재개 시 원격을 먼저 확인하고 제품 문서는 ASJ 저장소의 README 순서를 따릅니다.
+- 정본은 ~/Repository-personal/codex-personal-context/projects/action-sports-journal-app.md 입니다. 재개 시 원격을 먼저 확인하고 제품 문서는 ASJ 저장소의 README 순서를 따릅니다.
 - 2026-12-29 ASJ 서브세션에서 Wake Ride 배경음악, 효과음, 진동 효과, 앱 출시를 검토 후보로 기록했습니다. BGM이 먼저 떠오른 아이디어이며 웹 적용 시점과 앱 출시, 개발 순서는 미정입니다. 사용자는 AI 음악 제작과 유통 기초를 알고 있습니다. 레퍼런스의 분위기를 일상어로 받아 Suno 연주곡 프롬프트와 Unity 적용을 돕고, 무료 시안과 유료 신규 생성곡, 게임·개인 게시와 정식 음원 유통을 구분합니다. 세부 구상은 정본의 ‘ASJ 서브세션 · Wake Ride 검토 주제’에 있습니다. 실행이나 메인 전달 없이 다음 질문까지 대기합니다.
-- 현재 메인의 작업 경로는 ~/Repository/action-sports-journal-app 입니다. 프로젝트에 상위 ~/Repository도 연결된 상태입니다. 회사 업무, 계정, 서명, 환경 및 실행은 분리합니다. 앱 코드 변경, 빌드, 배포, DB 쓰기, 비용 발생 및 제품 Git 반영은 기존 승인 범위를 지킵니다.
+- 현재 메인의 실제 작업 경로는 ~/Repository-personal/action-sports-journal-app 입니다. 프로젝트에 상위 ~/Repository도 연결된 상태입니다. 회사 업무, 계정, 서명, 환경 및 실행은 분리합니다. 앱 코드 변경, 빌드, 배포, DB 쓰기, 비용 발생 및 제품 Git 반영은 기존 승인 범위를 지킵니다.
 - 2026-12-24 데스크톱 ASJ 소속과 단일 워크트리 master c755d6f의 원격 일치 확인. ASJ 명령에만 Node 22를 지정해 의존성, 타입, Expo 설정, 지식 규칙·코칭 예제 검사를 통과했습니다. iPhone 감지와 로컬 개발 인증서의 개인 팀 일치를 확인했습니다. 실제 빌드의 팀과 프로비저닝은 미확인입니다.
 - 앱 실연동 전 ASJ 분석 서버 주소와 Supabase URL·공개 키 복원 및 푸시 설정 확인이 필요합니다. 서버, DB, 실제 영상, 기기 앱, 유료 호출은 검증하지 않았습니다. 이후 작업은 기준 영상 준비 및 TS/HS 판정 근거 확인입니다.
 
@@ -1049,3 +1054,4 @@ ASJ 관찰 기준은 [운동역학 기록](wake-ride-mechanics.md) 5절을 이�
 - 2026-12-31 10:05 KST Wake Ride 비공개 V2 v0.0.3.92 Sites #159 성공. 상용 v69 #97과 ASJ 유지. 동일 해상도에서 비가시 수면·반사·분무·관중석·의상 계산을 줄였다. ?compare=layers 1회에 여성 1.5배 양 시점 24착지. 팝~착지 Mac GPU 중앙값 3.073→2.943ms, p95 4.472→3.610ms. 아이폰 LOW 동급 미확인. 다음 실측은 5497 이후 Part 표식. 터치와 자동을 구분한다. 동일하게 앞당긴 기본 시점 시험과 기존 전면 시험으로 재확인했다. v92 최종 8회 모두 첫 읽기에 반영, 중복 없음. 150ms 안에 34ms 간격 3회. v91 기본 첫 입력은 팝에 걸려 전체 쌍 비교가 성립하지 않았다. 같은 구간 7쌍에 한해 이벤트→Update 중앙값 6→10ms, JS 도착→Update 중앙값 0→0ms, 25ms 초과 창 0→2. 표본이 작고 터치 개선 근거 없음. appgdep_6b35aa4b53208191b373d46a4232fc3d / 9548e060e86411ca425bf37af6f47a007ff25a14. 상세는 codex-personal-context/projects/wake-ride-performance.md.
 - 2026-12-31 10:09 KST 성능 원인 비교에 사용자 실기기가 필요할 때는 먼저 자동 검증하고, 남은 조건은 가능하면 링크 하나로 일괄 실행·측정한다. 기존 유효한 기록을 재사용하고 판단에 꼭 필요한 최소한의 수동 확인만 요청한다. 자동 입력과 실제 터치 결과는 구분한다. 정본은 codex-personal-context/SESSION_WORKFLOW.md의 Minimizing Manual Performance Tests, 예시는 projects/wake-ride-performance.md의 실기기 비교 절차.
 - 2026-12-31 10:13 KST Wake Ride v92 실기기 자동 24착지 통과. 팝~착지 20ms 초과 전체 7.06%, 수면 색·반사 또는 강변·경기장 제외 시 각각 0%, 라이더 제외 0.25%, 분무 제외 10.08%. 직접 주행 보고와 달리 #5780까지 수동 터치 미수신. 같은 입력으로 v91 대비 효과 미확정. 추가 실기기 요청 전 기존 기록부터 확인한다. codex-personal-context/projects/wake-ride-performance.md 참조.
+- 2026-12-31 11:00 KST Wake Ride v93 개발 V2 소유자 전용 Sites #160 배포. 상용 v69와 ASJ 앱 유지. 모바일 웹은 실제 부하에 따른 후처리·수면·먼 강변 조절과 회복 우선. 착수 효과 중복 계산 감소. Mac GPU 중앙값 3.4% 단축, 기본 시점 팝~착지와 OS 터치 지연은 남음. 실기기 LOW 수준 미확인. 상세는 codex-personal-context/projects/wake-ride-performance.md.

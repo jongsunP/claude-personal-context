@@ -1,3 +1,4 @@
+- 2026-12-31 사무실 Mac. Dentlink와 회사 worktrees는 `~/Repository`에 유지합니다. 회사도 공통 지침과 기록은 비공개 `~/Repository-personal/codex-personal-context` 하나에 씁니다. Codex의 작업 폴더와 일반 폴더는 같은 cwd를 쓰므로 프로젝트 ID를 구분합니다. 회사와 ASJ의 신규 세션에서 경로·권한·공통 기록 읽기와 쓰기를 확인했습니다. 과거 링크는 기존 세션용입니다.
 - [12/29 FE 발표 자료 3D](https://app.notion.com/445ce072e82f8181a62dc95c917b8f42) 정리 완료. WebGL·Three.js에서 Unity 웹 실행과 React Native 연동으로 이어지는 개념을 다뤘습니다. 원본 기공물 파일을 유지한 채 캡처에 3D 표시를 더하는 방법과 Isaac Sim 현장 활용은 발표용 아이디어입니다.
 - [12/28 STG E2E 실패 원인](project_stg_e2e_fail_20261228.md) — STG 카테고리 이름 변경, FE 회귀 아님. E2E 수정 PR #5160 release/v1.98.0 병합·정리 완료
 - [DL-18097 기공소 웹 리메이크 배송 정보](project_dl18097_remake_shipping.md) — 웹 DL-18097·앱 DL-18099 디자인 진행 중·제작 대기 중 등록된 출고 예정일 유지. 로컬 수정, 검증 완료. 미커밋.
@@ -34,7 +35,7 @@
 
 - [동일 작업은 기존 워크트리·정식 브랜치 유지](feedback_same_task_worktree_continuity.md) — 11/27 필수: 릴리즈 PR/충돌/백업만으로 별도 정본·checkout 금지. 분리 전 승인, 정리 완료 전 실제 폴더·branch·PR·채팅 cwd 일치 확인.
 
-- [모든 Git 프로젝트는 Repository 한곳](feedback_git_projects_single_repository_root.md) — 원본은 Repository/repository 직하. 신규는 worktrees/<저장소명>-<작업명> 자체가 Git 최상위. 기존 경로 유지.
+- [저장소와 워크트리 위치](feedback_git_projects_single_repository_root.md) · 사무실 Mac은 회사와 개인을 분리하고 다른 기기는 기존 루트를 유지합니다.
 
 - [관리자 피드백 썸네일 QA DL-17615](project_dl17615_admin_feedback_thumbnail.md) — 관리자 feedbacks 한정, 첨부와 실제 이미지 소비를 대조하고 별도 세션/worktree에서 처리.
 
@@ -65,7 +66,7 @@
 - [알림센터 이후 STG만](feedback_notification_center_stg_only.md) — 11/20부터 웹·앱 DEV 무시, 배포·확인·보고는 STG 기준
 - [앱 기기 테스트는 로컬 DEV](feedback_app_local_test_dev.md) — 11/23: 따로 지시 없으면 시뮬·에뮬 확인은 항상 로컬 DEV 빌드·DEV API·DEV 계정
 - [앱 신규 스크린 안전영역·배경 필수](feedback_app_safe_area_background.md) — 스크린 추가 때 노치/헤더/본문색·inset·진입/복귀 및 기존 홈/프로필 영향 반드시 챙김; 실행검증은 위험 기반
-- [세션 폴더 기본값 ~/Repository](feedback_session_folder_repository_default.md) — 11/20: 따로 지정 없으면 조사·구현 모든 새 세션 cwd=~/Repository, 구현은 worktree 경로를 브리프에·repo 지침/E2E 가드 직접 수행
+- [Dentlink 세션 폴더 기본값 ~/Repository](feedback_session_folder_repository_default.md) — 11/20: 따로 지정 없으면 조사·구현 모든 새 세션 cwd=~/Repository, 구현은 worktree 경로를 브리프에·repo 지침/E2E 가드 직접 수행
 - [자체 판단 즉시 공유와 예외 협의](feedback_collaborative_decisions.md) — 모든 작업에서 스스로 결정한 내용·이유·영향을 결과와 무관하게 즉시 사용자에게 알리고 최종 보고에도 요약. 결정·승인이 필요하면 먼저 확인
 - [작업 완료·릴리즈 후 대청소](feedback_owned_work_records_closeout.md) — 최신 요약/색인·메모리·세션·로컬 잔여물과 릴리즈 env/설정 변경까지 확인, 값 접근·삭제 승인 경계 유지
 - [브라우저는 인앱·비표시 우선](feedback_browser_visibility_default.md) — 일반 조사·자동화의 외부 창 깜박임 방지. 외부 visible은 사용자 요청/실제 필요 시, CfT 격리와 표시 모드 구분
@@ -114,7 +115,7 @@
 - [인수 작업은 리뷰 대응만](feedback_handoff_review_scope.md) — 완성된 작업의 리뷰 지적 처리 시 범위 한정, 무관 사항을 확인 필요로 올리지 않음
 
 ## Project
-- [DL-18197 기공소 주문 상세 당일 표시](project_dl18197_lab_order_today.md) — 12/31 웹 #5169 머지, 사용자 배포 예정. 앱 #103 미머지, 1.1.2 배포 시 포함 요청을 Daniel님께 전달.
+- [DL-18197 기공소 주문 상세 당일 표시](project_dl18197_lab_order_today.md) — 12/31 개발 마감, 미배포. 웹 #5169 병합, 앱 #103 미병합 인계. 전용 워크트리와 로컬 브랜치 정리, 원격 유지.
 - [주문 상세 전환 후 앱 기능 비교](project_app_parity_20261221.md) — 12/21 양쪽 상세 네이티브, 남은 웹뷰·모바일웹 대비 미지원·PC 제한 구분. 배포 가정, 코드 검토만 수행.
 
 - [DL-17688 앱 타 치과 피드백](project_dl17688_office_app_feedback.md) — PR #371 병합, 2.2.6 스테이징·개발 CodePush 활성화, READY FOR QA.
@@ -177,7 +178,7 @@
 - [웹 PUSH 숨김 재수정 대상](notification-web-push-hiding-pending-be-key.md) — toggleChannel 추론 임시 처리, BE 노출 키 생기면 그 키로 변경
 - [요청 시 업무 요청·대기 답변 확인](feedback_work_todo_on_request.md)
 
-- [치과 웹 병원 전환 QA 조사 DL-17683](../../../../Repository/codex-personal-context/projects/dentlink-fe.md) · 전용 세션 결과는 기능별 개인 체크포인트에 기록.
+- [치과 웹 병원 전환 QA 조사 DL-17683](../../../../Repository-personal/codex-personal-context/projects/dentlink-fe.md) · 전용 세션 결과는 기능별 개인 체크포인트에 기록.
 
 - CodePush 환경 승인(2026-11-30): 사용자가 어디에 배포할지 생략하면 업로드 전에 개발·스테이징·상용 중 어디인지 묻고 답을 기다린다. 대상이 명시되면 그 환경과 순서만 실행한다.
 - 앱 릴리즈 대상 교차 확인 (2026-11-30): 같은 배포에서 검증된 결론은 재사용하고, 제품·바이너리·배포 방식과 Git 대상이 분명하면 종료한다. 불확실할 때만 Jira와 담당자 Slack, 남은 질문에 해당하는 TestFlight·App Tester·스토어 또는 Revopush를 선택해 확인한다. 불일치가 남으면 변경 전 사용자에게 묻는다. 정본은 codex-personal-context/SESSION_WORKFLOW.md의 Dentlink App Release And Delivery Policy.
