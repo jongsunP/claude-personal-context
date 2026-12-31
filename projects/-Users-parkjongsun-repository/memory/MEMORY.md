@@ -1,6 +1,6 @@
 - 2026-12-31 사무실 Mac. Dentlink와 회사 worktrees는 `~/Repository`에 유지합니다. 회사도 공통 지침과 기록은 비공개 `~/Repository-personal/codex-personal-context` 하나에 씁니다. Codex의 작업 폴더와 일반 폴더는 같은 cwd를 쓰므로 프로젝트 ID를 구분합니다. 회사와 ASJ의 신규 세션에서 경로·권한·공통 기록 읽기와 쓰기를 확인했습니다. 과거 링크는 기존 세션용입니다.
 - [12/29 FE 발표 자료 3D](https://app.notion.com/445ce072e82f8181a62dc95c917b8f42) 정리 완료. WebGL·Three.js에서 Unity 웹 실행과 React Native 연동으로 이어지는 개념을 다뤘습니다. 원본 기공물 파일을 유지한 채 캡처에 3D 표시를 더하는 방법과 Isaac Sim 현장 활용은 발표용 아이디어입니다.
-- [12/28 STG E2E 실패 원인](project_stg_e2e_fail_20261228.md) — STG 카테고리 이름 변경, FE 회귀 아님. E2E 수정 PR #5160 release/v1.98.0 병합·정리 완료
+- [12/28 STG E2E 실패 원인](project_stg_e2e_fail_20261228.md) — STG 카테고리 이름 변경(서버 데이터), FE 회귀 아님. E2E 수정 PR #5160 release/v1.98.0 병합. 12/31 1.98.0 재확인 결과 카테고리 관련 이상 없음. 신정 픽업 실패는 기존 문제라 두기로 함. 작업본 정리 완료
 - [DL-18097 기공소 웹 리메이크 배송 정보](project_dl18097_remake_shipping.md) — 웹 DL-18097·앱 DL-18099 디자인 진행 중·제작 대기 중 등록된 출고 예정일 유지. 로컬 수정, 검증 완료. 미커밋.
 - [DL-18051 치과앱 Case Preference 소개 화면](project_dl18052_case_preference.md) — DL-18052 개발 마감. 스테이징 양 OS 직접 진입 정상, PM이 QA 상태 관리. 상용 미확인, 전용 로컬 작업본 정리 완료.
 - [DL-18036 치과 알림 설정 멤버 병원명](project_dl18044_notification_member.md) — 웹 DL-18044·앱 DL-18045 작업 이력.
@@ -115,6 +115,7 @@
 - [인수 작업은 리뷰 대응만](feedback_handoff_review_scope.md) — 완성된 작업의 리뷰 지적 처리 시 범위 한정, 무관 사항을 확인 필요로 올리지 않음
 
 ## Project
+- [DL-18202 기공소 웹 의사 선호 사항](project_dl18202_lab_doctor_preferences.md) — 12/31 DL-18205 단독 탭 숨김, PR #5170 리뷰 가능. 미병합·미배포.
 - [DL-18197 기공소 주문 상세 당일 표시](project_dl18197_lab_order_today.md) — 12/31 개발 마감, 미배포. 웹 #5169 병합, 앱 #103 미병합 인계. 전용 워크트리와 로컬 브랜치 정리, 원격 유지.
 - [주문 상세 전환 후 앱 기능 비교](project_app_parity_20261221.md) — 12/21 양쪽 상세 네이티브, 남은 웹뷰·모바일웹 대비 미지원·PC 제한 구분. 배포 가정, 코드 검토만 수행.
 
