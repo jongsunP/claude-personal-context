@@ -1,6 +1,6 @@
 ---
 name: android
-description: "DL-18001 12/28 마감 — PR #100(→ release/v1.1.2) 리뷰 대기, JS만(CodePush), iOS 미확인"
+description: "DL-18001 12/31 개발 마감. PR #100(release/v1.1.2) 미병합·배포 예정, 로컬 워크트리·브랜치 정리 완료"
 metadata:
   node_type: memory
   type: project
@@ -8,11 +8,20 @@ metadata:
   modified: 2026-12-28T08:05:33.099Z
 ---
 
-## 현재 상태 (2026-12-28 마감)
+## 2026-12-31 마감
+
+- 사용자 확인: 아직 배포 전이지만 문제없고 배포 예정이므로 마감. PR #100(→ `release/v1.1.2`)은 OPEN·미병합, 원격 `feat/DL-18001`@14848a1d 유지.
+- 로컬 워크트리 `worktrees/dentlink-lab-app-dl-18001`과 로컬 브랜치 `feat/DL-18001` 삭제(원격과 동일했음). 스크래치 정리. 리뷰·QA 요청이 오면 원격 브랜치로 새 워크트리를 만들어 재개한다. CodePush 미실행.
+
+## 2026-12-29 DL-18000 · 중복 대기 채팅 보관 결정
+
+- [하위 DL-18001의 작업 기록](https://innovaid.atlassian.net/browse/DL-18001?focusedCommentId=45992)과 [기공소앱 PR #100](https://github.com/Innvoaid/dentlink-lab-app/pull/100)을 대조했다. 주문·링크톡 검색 후 화면 이동과 복귀 시 키보드가 남는 현상을 다른 세션에서 수정했다. DL-18001은 Ready for Deploy, PR은 `release/v1.1.2` 대상 미병합이다.
+- 사용자 요청으로 12/17 인계용 Codex 채팅 `01a28335-ada0-7933-820c-984933815567`만 보관 대상으로 확정했다. 이 채팅의 대기는 종료한다. (12/31 워크트리 정리로 대체) 별도 DL-18000 작업본은 만들지 않는다.
+
+## 2026-12-28 마감 당시 상태
 
 - PR https://github.com/Innvoaid/dentlink-lab-app/pull/100 (→ `release/v1.1.2`), CI 3개 통과, 리뷰 대기. Jira DL-18001 "진행 중", 작업 기록 댓글 45992.
-- 워크트리 `/Users/parkjongsun/Repository/worktrees/dentlink-lab-app-dl-18001` (`feat/DL-18001`@14848a1d, origin 동일, clean)는 PR이 열려 있어 유지한다. 에뮬레이터·Metro·Reactotron은 종료했다.
-- 리뷰 대응이나 QA 요청이 오면 같은 워크트리·브랜치에서 이어간다.
+- 에뮬레이터·Metro·Reactotron 종료. 워크트리는 12/31 정리.
 
 ## 원인과 수정
 
