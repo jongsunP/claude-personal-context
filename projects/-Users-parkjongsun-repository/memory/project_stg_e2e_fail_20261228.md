@@ -20,3 +20,9 @@ PR: ab7e2b454 커밋, PR #5160 → release/v1.98.0 리뷰 대기. 새 워크트�
 12/29 사용자가 로컬에서 DEV·STG E2E를 직접 돌려 정상 확인(사용자 보고). 남은 것: PR #5160 리뷰·병합, develop 반영.
 
 마감(12/29): 사용자가 #5160 병합(a5699ed32). 워크트리·로컬/원격 브랜치·임시 파일 정리. STG 배포는 사용자 담당. 자동 E2E는 yml·Slack=master, 테스트·runner=배포된 stage 커밋. e2e/·scripts/만 바뀌면 STG Clinic 배포(clinic/** 경로)가 안 돌아 E2E도 안 돎 — 다음 clinic 배포 또는 수동 Office Stage E2E Workflow로 반영.
+
+## 12/31 1.98.0 코드 기준 전체 재확인
+- STG(배포본, 로컬 러너): 101 통과·1 실패·2 미실행. 바뀐 상품 구조가 쓰이는 주문 생성은 전부 통과. 실패는 04_labShipment 3 픽업 생성. 달력의 두 번째 유효 날짜가 2027/01/01(신정)로 잡혀 DHL이 "Failed to schedule a pickup"을 반환했고, 후속 4·5는 미실행.
+- 로컬 서버+DEV API: 98 통과·3 실패. 픽업은 STG와 같은 신정 문제. 00_signup_step4(/office/find 첫 컴파일 19.3s → 30s 테스트 초과)와 07_billing 4(unpaid 페이지 첫 컴파일 중 20s 이동 대기 초과)는 로컬 next dev 첫 컴파일 지연으로 판단. 재실행으로 확인하지는 않음.
+- 자동 DEV E2E는 develop(1.97.1) 코드로 돌아 denture "Co-Cr Frame" 실패가 남는다. develop에 1.98이 들어가면 해소. 12/29 STG 자동 실행(1.98 stage)은 104/104 통과.
+- 상품 구조 관련 추가 수정 불필요. 픽업 휴일 처리(제품 달력이 휴일 허용 vs E2E 날짜 선택)는 사용자 결정 사항이며 미조치.
